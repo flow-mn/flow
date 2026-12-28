@@ -92,6 +92,7 @@ dev_dependencies:
     flutter_test:
         sdk: flutter
     json_serializable: ^6.11.1
+    shared_preferences_platform_interface: ^2.4.2
     objectbox_generator: ^5.1.0
     openai_dart: ^1.0.1
 

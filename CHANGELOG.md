@@ -2,6 +2,12 @@
 
 ## next
 
+### Features
+
+* Long-press a transaction to start selecting multiple. In lists where holding
+  also moves a transaction to another date, let go without dragging to select,
+  [#800](https://github.com/flow-mn/flow/issues/800)
+
 ### Fixes
 
 * Wrapped no longer says "this month" when another period, such as a year, is
