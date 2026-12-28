@@ -15,6 +15,8 @@ TransactionEntryFlow _$TransactionEntryFlowFromJson(
   abandonUponActionCancelled:
       json['abandonUponActionCancelled'] as bool? ?? true,
   skipSelectedFields: json['skipSelectedFields'] as bool? ?? true,
+  suggestTitles: json['suggestTitles'] as bool? ?? true,
+  fillCategoryFromTitle: json['fillCategoryFromTitle'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$TransactionEntryFlowToJson(
@@ -25,6 +27,8 @@ Map<String, dynamic> _$TransactionEntryFlowToJson(
       .toList(),
   'abandonUponActionCancelled': instance.abandonUponActionCancelled,
   'skipSelectedFields': instance.skipSelectedFields,
+  'suggestTitles': instance.suggestTitles,
+  'fillCategoryFromTitle': instance.fillCategoryFromTitle,
 };
 
 const _$TransactionEntryActionEnumMap = {

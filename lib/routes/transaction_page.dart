@@ -154,6 +154,7 @@ class _TransactionPageState extends State<TransactionPage> {
 
   Account? _selectedAccount;
   Category? _selectedCategory;
+  bool _categoryFilledFromTitle = false;
 
   Account? _selectedAccountTransferTo;
 
@@ -186,6 +187,8 @@ class _TransactionPageState extends State<TransactionPage> {
 
   late final bool enableGeo;
 
+  late final TransactionEntryFlow _entryFlow;
+
   late final MapController? _mapController;
 
   bool get crossCurrencyTransfer =>
@@ -202,7 +205,8 @@ class _TransactionPageState extends State<TransactionPage> {
 
     final accounts = ObjectBox().getAccounts();
     final categories = ObjectBox().getCategories();
-    final transactionEntryFlow = UserPreferencesService().transactionEntryFlow;
+
+    _entryFlow = UserPreferencesService().transactionEntryFlow;
 
     if (widget.isNewTransaction) {
       _currentlyEditing = null;
@@ -297,7 +301,7 @@ class _TransactionPageState extends State<TransactionPage> {
 
     if (widget.isNewTransaction) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        _orchestrateFlow(transactionEntryFlow);
+        _orchestrateFlow(_entryFlow);
       });
     }
   }
@@ -386,6 +390,10 @@ class _TransactionPageState extends State<TransactionPage> {
                         currency: _selectedAccount?.currency,
                         transactionDate: _transactionDate,
                         fallbackTitle: fallbackTitle,
+                        suggestTitles: _entryFlow.suggestTitles,
+                        onCategorySuggested: _canFillCategoryFromTitle
+                            ? _fillCategoryFromTitle
+                            : null,
                         onSubmitted: (_) => save(),
                       ),
                       Center(
@@ -1128,6 +1136,7 @@ class _TransactionPageState extends State<TransactionPage> {
       if (result != null) {
         setState(() {
           _selectedCategory = result.value;
+          _categoryFilledFromTitle = false;
         });
       }
 
@@ -1135,6 +1144,20 @@ class _TransactionPageState extends State<TransactionPage> {
     }
 
     return false;
+  }
+
+  /// The user's own choice always wins, but a category that came from a title
+  /// follows the title when another one is picked.
+  bool get _canFillCategoryFromTitle =>
+      _entryFlow.fillCategoryFromTitle &&
+      !isTransfer &&
+      (_selectedCategory == null || _categoryFilledFromTitle);
+
+  void _fillCategoryFromTitle(Category? category) {
+    setState(() {
+      _selectedCategory = category;
+      _categoryFilledFromTitle = category != null;
+    });
   }
 
   void selectTransactionDate() async {

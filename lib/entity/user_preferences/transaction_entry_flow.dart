@@ -30,11 +30,15 @@ class TransactionEntryFlow {
   final List<TransactionEntryAction> actions;
   final bool abandonUponActionCancelled;
   final bool skipSelectedFields;
+  final bool suggestTitles;
+  final bool fillCategoryFromTitle;
 
   const TransactionEntryFlow({
     required this.actions,
     this.abandonUponActionCancelled = true,
     this.skipSelectedFields = true,
+    this.suggestTitles = true,
+    this.fillCategoryFromTitle = true,
   });
 
   const TransactionEntryFlow.defaults()
@@ -45,7 +49,9 @@ class TransactionEntryFlow {
         TransactionEntryAction.inputTitle,
       ],
       skipSelectedFields = true,
-      abandonUponActionCancelled = false;
+      abandonUponActionCancelled = false,
+      suggestTitles = true,
+      fillCategoryFromTitle = true;
 
   factory TransactionEntryFlow.fromJson(Map<String, dynamic> json) =>
       _$TransactionEntryFlowFromJson(json);

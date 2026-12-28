@@ -41,7 +41,11 @@ import "package:uuid/uuid.dart";
 
 final Logger _log = Logger("ObjectBoxActions");
 
-typedef RelevanceScoredTitle = ({String title, double relevancy});
+typedef RelevanceScoredTitle = ({
+  String title,
+  double relevancy,
+  int? categoryId,
+});
 
 extension MainActions on ObjectBox {
   /// Returns the grand total of all accounts in primary currency in the primary currency
@@ -355,6 +359,19 @@ extension MainActions on ObjectBox {
           return <Transaction>[];
         });
 
+    final Map<String, int> lastUsedCategoryIds = {};
+
+    // Newest first, so the first category found is the last used one
+    for (final Transaction transaction in transactions) {
+      if (type != null && transaction.type != type) continue;
+      if (transaction.category.targetId == 0) continue;
+
+      lastUsedCategoryIds.putIfAbsent(
+        transaction.title!.toLowerCase(),
+        () => transaction.category.targetId,
+      );
+    }
+
     final List<RelevanceScoredTitle> relevanceCalculatedList = transactions
         .map(
           (e) => (
@@ -367,6 +384,7 @@ extension MainActions on ObjectBox {
               amount: amount,
               currency: currency,
             ),
+            categoryId: lastUsedCategoryIds[e.title!.toLowerCase()],
           ),
         )
         .cast<RelevanceScoredTitle>()
@@ -398,7 +416,11 @@ extension MainActions on ObjectBox {
     return grouped.map((items) {
       final double max = items.map((x) => x.relevancy).reduce(math.max);
 
-      return (title: items.first.title, relevancy: max);
+      return (
+        title: items.first.title,
+        relevancy: max,
+        categoryId: items.first.categoryId,
+      );
     }).toList();
   }
 

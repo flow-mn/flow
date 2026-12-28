@@ -4,6 +4,11 @@
 
 ### Features
 
+* Picking a suggested title now also fills in the category you last used with
+  it, unless you've already picked one. You can turn it off in Preferences >
+  Transaction Entry, [#775](https://github.com/flow-mn/flow/issues/775)
+* Title suggestions can be turned off in Preferences > Transaction Entry,
+  [#793](https://github.com/flow-mn/flow/issues/793)
 * Long-press a transaction to start selecting multiple. In lists where holding
   also moves a transaction to another date, let go without dragging to select,
   [#800](https://github.com/flow-mn/flow/issues/800)
