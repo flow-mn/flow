@@ -116,7 +116,7 @@ Please read [Contribuition guide](./CONTRIBUTING.md), and
 
 Other:
 
-* JDK 11 or later if you're gonna build for Android
+* JDK 17 or later if you're gonna build for Android
 * [XCode](https://developer.apple.com/xcode/) if you're gonna build for iOS/macOS
 * To run tests on your machine, see [Testing](#testing)
 

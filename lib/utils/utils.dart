@@ -42,13 +42,13 @@ Future<bool> openUrl(
 }
 
 Future<File?> pickFile() async {
-  FilePickerResult? result = await FilePicker.platform.pickFiles();
+  final PlatformFile? file = await FilePicker.pickFile();
 
-  if (result == null) {
+  if (file == null) {
     return null;
   }
 
-  return File(result.files.single.path!);
+  return File(file.path!);
 }
 
 Future<XFile?> pickImage({

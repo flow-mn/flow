@@ -19,6 +19,8 @@
   selected
 * Deselecting every category or tag in the transaction filter now turns that
   filter off, [#796](https://github.com/flow-mn/flow/issues/796)
+* CSV import keeps text that looks like a number as it is: a title like "007" no
+  longer turns into "7", and a time like 13.30 is no longer read as 13:03
 
 ## 0.27.0
 

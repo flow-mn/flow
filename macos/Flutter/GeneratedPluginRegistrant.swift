@@ -8,7 +8,7 @@ import Foundation
 import app_links
 import connectivity_plus
 import desktop_drop
-import file_picker
+import file_picker_darwin
 import file_saver
 import file_selector_macos
 import flutter_app_group_directory

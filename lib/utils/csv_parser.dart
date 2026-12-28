@@ -54,7 +54,7 @@ Future<List<List>> parseCsvFromFile(File file) async {
 
   final String lineBreaksNormalized = LineBreakNormalizer.normalize(parsed);
 
-  return CsvToListConverter(
-    eol: LineBreakNormalizer.terminator,
-  ).convert(lineBreaksNormalized);
+  // Cells stay strings, since parsing them as numbers would turn a title like
+  // "007" into 7, and the time 13.30 into 13.3
+  return Csv(autoDetect: false).decode(lineBreaksNormalized);
 }

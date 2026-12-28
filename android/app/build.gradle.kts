@@ -10,7 +10,7 @@ plugins {
 
 android {
   namespace = "mn.flow.flow"
-  compileSdk = 36
+  compileSdk = 37
   ndkVersion = "28.2.13676358"
 
   buildFeatures {
@@ -22,10 +22,6 @@ android {
     targetCompatibility = JavaVersion.VERSION_11
 
     isCoreLibraryDesugaringEnabled = true
-  }
-
-  kotlinOptions {
-    jvmTarget = JavaVersion.VERSION_11.toString()
   }
 
   defaultConfig {
@@ -56,6 +52,12 @@ android {
     release {
       signingConfig = signingConfigs.getByName("release")
     }
+  }
+}
+
+kotlin {
+  compilerOptions {
+    jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
   }
 }
 
