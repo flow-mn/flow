@@ -205,9 +205,6 @@ class _TransactionEntryFlowPreferencesPageState
   }
 
   void onReorderItem(int oldIndex, int newIndex) {
-    if (oldIndex < newIndex) {
-      newIndex -= 1;
-    }
     final removed = _actions.removeAt(oldIndex);
     _actions.insert(newIndex, removed);
 
