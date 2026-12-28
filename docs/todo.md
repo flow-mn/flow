@@ -14,6 +14,3 @@
 - The transaction filter's badge counts a type or currency filter with nothing
   selected as active, because `calculateDifferentFieldCount` treats an empty
   list and `null` as different.
-- Flow opens in Mongolian on phones set to a language it doesn't have, because
-  `_locale` in `lib/main.dart` starts as the first supported locale. English is
-  probably the better fallback, unless this is on purpose.

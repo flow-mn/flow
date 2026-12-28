@@ -21,6 +21,9 @@
   filter off, [#796](https://github.com/flow-mn/flow/issues/796)
 * CSV import keeps text that looks like a number as it is: a title like "007" no
   longer turns into "7", and a time like 13.30 is no longer read as 13:03
+* Flow now opens in English, not Mongolian, when it isn't translated to your
+  device's language. You can still pick Mongolian in Preferences > Language
+* The language picker now marks the language in use
 
 ## 0.27.0
 

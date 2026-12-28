@@ -312,9 +312,7 @@ class PreferencesPageState extends State<PreferencesPage> {
     });
 
     try {
-      Locale current =
-          LocalPreferences().localeOverride.get() ??
-          FlowLocalizations.supportedLocales.first;
+      final Locale current = FlowLocalizations.of(context).locale;
 
       final selected = await showModalBottomSheet<Locale>(
         context: context,

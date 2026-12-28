@@ -9,6 +9,7 @@ import "package:flow/theme/color_themes/registry.dart";
 import "package:flow/theme/theme.dart";
 import "package:flutter/foundation.dart" hide Category;
 import "package:flutter/material.dart";
+import "package:flutter_localizations/flutter_localizations.dart";
 import "package:go_router/go_router.dart";
 import "package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart";
 import "package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart";
@@ -25,6 +26,7 @@ Widget flowTestApp({
   required List<Account> accounts,
   required List<Category> categories,
   required List<RouteBase> routes,
+  Locale? locale,
 }) => AccountsProvider(
   accounts,
   child: CategoriesProvider(
@@ -33,7 +35,12 @@ Widget flowTestApp({
       const [],
       child: MaterialApp.router(
         theme: ThemeFactory(flowLights.schemes.first).materialTheme,
-        localizationsDelegates: const [_TestLocalizationsDelegate()],
+        locale: locale,
+        supportedLocales: FlowLocalizations.supportedLocales,
+        localizationsDelegates: const [
+          _TestLocalizationsDelegate(),
+          ...GlobalMaterialLocalizations.delegates,
+        ],
         routerConfig: GoRouter(routes: routes),
       ),
     ),
