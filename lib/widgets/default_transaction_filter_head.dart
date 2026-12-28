@@ -328,12 +328,13 @@ class _DefaultTransactionsFilterHeadState
     final Optional<StringMultiFilter>? categoriesFilter = categories == null
         ? null
         : switch (categories.value) {
-            List<Category> categoriesList => Optional<StringMultiFilter>(
-              StringMultiFilter.whitelist(
-                categoriesList.map((category) => category.uuid).toList(),
+            List<Category> categoriesList when categoriesList.isNotEmpty =>
+              Optional<StringMultiFilter>(
+                StringMultiFilter.whitelist(
+                  categoriesList.map((category) => category.uuid).toList(),
+                ),
               ),
-            ),
-            null => Optional<StringMultiFilter>(null),
+            _ => Optional<StringMultiFilter>(null),
           };
 
     setState(() {
@@ -361,7 +362,11 @@ class _DefaultTransactionsFilterHeadState
     if (tags != null) {
       setState(() {
         filter = filter.copyWithOptional(
-          tags: Optional(.whitelist(tags.map((tag) => tag.uuid).toList())),
+          tags: Optional(
+            tags.isEmpty
+                ? null
+                : .whitelist(tags.map((tag) => tag.uuid).toList()),
+          ),
         );
       });
     }

@@ -6,6 +6,8 @@
 
 * Wrapped no longer says "this month" when another period, such as a year, is
   selected
+* Deselecting every category or tag in the transaction filter now turns that
+  filter off, [#796](https://github.com/flow-mn/flow/issues/796)
 
 ## 0.27.0
 
