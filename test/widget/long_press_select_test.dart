@@ -93,6 +93,7 @@ void main() {
     final Widget list = GroupedTransactionsListView(
       listType: listType,
       selectionController: selection,
+      mainHeader: const Text("header"),
       transactions: {
         DayTimeRange.fromDateTime(lunch.transactionDate): [lunch, coffee],
         DayTimeRange.fromDateTime(rent.transactionDate): [rent],
@@ -187,6 +188,81 @@ void main() {
         // Lets the undo toast run out
         await tester.pump(const Duration(seconds: 10));
         await tester.pumpAndSettle();
+      });
+
+      testWidgets("dropping a row past the last one moves it there", (
+        tester,
+      ) async {
+        await openList(tester, listType);
+        await hold(tester, coffee, thenDragBy: [100.0, 200.0]);
+
+        expect(savedDate(coffee), rent.transactionDate);
+
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pumpAndSettle();
+      });
+
+      testWidgets("dropping a row above the first date moves it there", (
+        tester,
+      ) async {
+        await openList(tester, listType);
+        await hold(tester, rent, thenDragBy: [-100.0, -200.0]);
+
+        expect(savedDate(rent), lunch.transactionDate);
+
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pumpAndSettle();
+      });
+
+      testWidgets("a second finger on the lifted row doesn't stop the move", (
+        tester,
+      ) async {
+        await openList(tester, listType);
+
+        final Offset from = tester.getCenter(row(coffee));
+        final double distance = tester.getCenter(row(rent)).dy - from.dy;
+
+        final TestGesture first = await tester.startGesture(from);
+        await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
+        await first.moveBy(Offset(0.0, distance / 2));
+        await tester.pump(const Duration(milliseconds: 300));
+        await first.moveBy(Offset(0.0, distance / 2 + 8));
+        await tester.pump(const Duration(milliseconds: 300));
+
+        final TestGesture second = await tester.startGesture(
+          tester.getCenter(row(coffee)),
+        );
+        await first.up();
+        await second.cancel();
+        await tester.pumpAndSettle();
+
+        expect(savedDate(coffee), rent.transactionDate);
+        expect(selection.active, isFalse);
+
+        await tester.pump(const Duration(seconds: 10));
+        await tester.pumpAndSettle();
+      });
+
+      testWidgets("a hold still selects after a cancelled one", (tester) async {
+        await openList(tester, listType);
+
+        final TestGesture first = await tester.startGesture(
+          tester.getCenter(row(lunch)),
+        );
+        await tester.pump(kLongPressTimeout + const Duration(milliseconds: 50));
+
+        // A second finger on another row makes Flutter cancel the first hold
+        final TestGesture second = await tester.startGesture(
+          tester.getCenter(row(rent)),
+        );
+        await second.moveBy(const Offset(0.0, 40.0));
+        await second.up();
+        await first.up();
+        await tester.pumpAndSettle();
+        expect(selection.active, isFalse);
+
+        await hold(tester, coffee, thenDragBy: [2.0]);
+        expect(selection.selectedUuids, {coffee.uuid});
       });
 
       testWidgets("dragging a row away and back does nothing", (tester) async {

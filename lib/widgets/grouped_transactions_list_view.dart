@@ -113,6 +113,8 @@ class _GroupedTransactionsListViewState
     extends State<GroupedTransactionsListView> {
   late bool globalPrivacyMode;
 
+  Offset _touchedAt = Offset.zero;
+
   Transaction? _held;
   Offset _heldFrom = Offset.zero;
   bool _heldMoved = false;
@@ -211,7 +213,6 @@ class _GroupedTransactionsListViewState
         child: Listener(
           onPointerDown: _onPointerDown,
           onPointerMove: _onPointerMove,
-          onPointerCancel: (_) => _held = null,
           child: TransactionListTile(
             key: ValueKey(transaction.id),
             combineTransfers: combineTransfers,
@@ -294,10 +295,7 @@ class _GroupedTransactionsListViewState
   }
 
   void _onPointerDown(PointerDownEvent event) {
-    if (_held != null) return;
-
-    _heldFrom = event.position;
-    _heldMoved = false;
+    _touchedAt = event.position;
   }
 
   void _onPointerMove(PointerMoveEvent event) {
@@ -308,6 +306,8 @@ class _GroupedTransactionsListViewState
     if (item is! Transaction) return;
 
     _held = item;
+    _heldFrom = _touchedAt;
+    _heldMoved = false;
 
     if (LocalPreferences().enableHapticFeedback.get()) {
       HapticFeedback.mediumImpact();
@@ -337,6 +337,12 @@ class _GroupedTransactionsListViewState
 
   void _onReorder(int oldIndex, int newIndex, List flattened) {
     if (widget.selectionController?.active == true) return;
+
+    // Past either end there's no neighbour to take a date from
+    newIndex = newIndex.clamp(
+      flattened.indexWhere((item) => item is Transaction),
+      flattened.length - 1,
+    );
     if (oldIndex == newIndex) return;
 
     final a = flattened[oldIndex];
