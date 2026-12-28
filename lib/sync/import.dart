@@ -60,24 +60,8 @@ Future<Importer> importBackup({
     return await _importFile(file, externalFormat);
   } finally {
     if (backupFile == null) {
-      await _discardPickedCopy(file);
+      await clearPickerCache();
     }
-  }
-}
-
-/// File pickers on mobile hand over a plaintext copy in the cache directory
-Future<void> _discardPickedCopy(File file) async {
-  try {
-    final List<String> tempRoots = [
-      (await getTemporaryDirectory()).path,
-      (await getApplicationCacheDirectory()).path,
-    ];
-
-    if (tempRoots.any((root) => path.isWithin(root, file.path))) {
-      await file.delete();
-    }
-  } catch (e) {
-    _log.warning("Failed to delete picked file copy", e);
   }
 }
 
