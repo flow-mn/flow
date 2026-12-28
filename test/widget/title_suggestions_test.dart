@@ -185,6 +185,21 @@ void main() {
     expect(category("Food"), findsNothing);
   });
 
+  testWidgets("keeps having no category when the user picked that", (
+    tester,
+  ) async {
+    await openPage(tester);
+
+    await tester.ensureVisible(category(null));
+    await tester.tap(category(null));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text("category.skip".tr()));
+    await tester.pumpAndSettle();
+
+    await pickTitle(tester, "Coffee");
+    expect(category(null), findsOneWidget);
+  });
+
   testWidgets("only fills the title when filling categories is off", (
     tester,
   ) async {

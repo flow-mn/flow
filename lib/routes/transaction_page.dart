@@ -154,7 +154,7 @@ class _TransactionPageState extends State<TransactionPage> {
 
   Account? _selectedAccount;
   Category? _selectedCategory;
-  bool _categoryFilledFromTitle = false;
+  bool _categoryPicked = false;
 
   Account? _selectedAccountTransferTo;
 
@@ -292,6 +292,8 @@ class _TransactionPageState extends State<TransactionPage> {
         }
       }
     }
+
+    _categoryPicked = _selectedCategory != null;
 
     enableGeo = LocalPreferences().enableGeo.get();
 
@@ -1136,7 +1138,7 @@ class _TransactionPageState extends State<TransactionPage> {
       if (result != null) {
         setState(() {
           _selectedCategory = result.value;
-          _categoryFilledFromTitle = false;
+          _categoryPicked = true;
         });
       }
 
@@ -1146,17 +1148,14 @@ class _TransactionPageState extends State<TransactionPage> {
     return false;
   }
 
-  /// The user's own choice always wins, but a category that came from a title
-  /// follows the title when another one is picked.
+  /// The user's own choice always wins, "No category" included, but a category
+  /// that came from a title follows the title when another one is picked.
   bool get _canFillCategoryFromTitle =>
-      _entryFlow.fillCategoryFromTitle &&
-      !isTransfer &&
-      (_selectedCategory == null || _categoryFilledFromTitle);
+      _entryFlow.fillCategoryFromTitle && !isTransfer && !_categoryPicked;
 
   void _fillCategoryFromTitle(Category? category) {
     setState(() {
       _selectedCategory = category;
-      _categoryFilledFromTitle = category != null;
     });
   }
 
