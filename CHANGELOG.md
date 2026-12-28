@@ -1,5 +1,12 @@
 # Changelog
 
+## next
+
+### Fixes
+
+* Wrapped no longer says "this month" when another period, such as a year, is
+  selected
+
 ## 0.27.0
 
 ### Features
