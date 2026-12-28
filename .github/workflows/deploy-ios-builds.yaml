@@ -24,7 +24,7 @@ jobs:
             - run: flutter pub get
             - name: Run tests
               run: |
-                  bash <(curl -s https://raw.githubusercontent.com/objectbox/objectbox-dart/main/install.sh)
+                  bash <(curl -s https://raw.githubusercontent.com/objectbox/objectbox-dart/v5.3.2/install.sh)
                   flutter test
             - name: Install Codemagic CLI tools
               run: pip install codemagic-cli-tools
