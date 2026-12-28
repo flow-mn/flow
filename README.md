@@ -130,7 +130,7 @@ dynamic libraries.
 
 Install ObjectBox dynamic libraries[^3]:
 
-`bash <(curl -s https://raw.githubusercontent.com/objectbox/objectbox-dart/main/install.sh)`
+`bash <(curl -s https://raw.githubusercontent.com/objectbox/objectbox-dart/v5.3.2/install.sh)`
 
 Run tests with: `flutter test`
 
