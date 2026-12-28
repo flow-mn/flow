@@ -5,8 +5,8 @@
 ### Features
 
 * Picking a suggested title now also fills in the category you last used with
-  it, unless you've already picked one. You can turn it off in Preferences >
-  Transaction Entry, [#775](https://github.com/flow-mn/flow/issues/775)
+  it, unless you've already picked one or chosen "No category". You can turn it
+  off in Preferences > Transaction Entry, [#775](https://github.com/flow-mn/flow/issues/775)
 * Title suggestions can be turned off in Preferences > Transaction Entry,
   [#793](https://github.com/flow-mn/flow/issues/793)
 * Long-press a transaction to start selecting multiple. In lists where holding
@@ -24,6 +24,11 @@
 * Flow now opens in English, not Mongolian, when it isn't translated to your
   device's language. You can still pick Mongolian in Preferences > Language
 * The language picker now marks the language in use
+* Moving a transaction past either end of the list no longer leaves it stuck
+  there
+* Dragging an account or a transaction entry step down no longer leaves it one
+  place too high
+* Importing a file from `/tmp` on Linux no longer deletes it
 
 ## 0.27.0
 

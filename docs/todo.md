@@ -14,3 +14,7 @@
 - The transaction filter's badge counts a type or currency filter with nothing
   selected as active, because `calculateDifferentFieldCount` treats an empty
   list and `null` as different.
+- Transactions without a category can't be listed. Deselecting every category in
+  the filter used to show them, until #796 made that turn the filter off. A "No
+  category" row in the category filter would bring it back. In
+  `TransactionFilter`, an empty category list still means "no category".
