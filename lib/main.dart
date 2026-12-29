@@ -285,6 +285,7 @@ class FlowState extends State<Flow> {
       migratePrivacyPreferencesToUserPreferences();
       migrateHomePendingTransactionsRange();
       unawaited(migrateSimpleIconsToSlug());
+      unawaited(migrateSetupProfilePhoto());
 
       // Geo migration queries `extraTag: "hasExtension:..."`, which is only
       // populated by the extra-key indexing migration. Chain them so geo

@@ -25,7 +25,8 @@
 
 * Importing or restoring a backup no longer freezes at times while erasing the
   current data
-* The photo you pick during setup is now used as your profile picture
+* The photo you pick during setup is now used as your profile picture. If you
+  picked one before, it shows up now, unless you've set another one since
 * Picking a new image for an icon and leaving without saving no longer breaks
   the current icon
 * Wrapped no longer says "this month" when another period, such as a year, is

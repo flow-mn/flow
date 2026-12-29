@@ -1,4 +1,5 @@
 import "dart:async";
+import "dart:io";
 
 import "package:flow/data/flow_icon.dart";
 import "package:flow/data/legacy_simple_icons_codepoints.dart";
@@ -6,6 +7,7 @@ import "package:flow/data/transaction_filter.dart";
 import "package:flow/data/transactions_filter/pending_time_range.dart";
 import "package:flow/entity/account.dart";
 import "package:flow/entity/category.dart";
+import "package:flow/entity/profile.dart";
 import "package:flow/entity/transaction.dart";
 import "package:flow/entity/transaction/extensions/default/geo.dart";
 import "package:flow/l10n/flow_localizations.dart";
@@ -16,6 +18,7 @@ import "package:flow/services/transactions.dart";
 import "package:flow/services/user_preferences.dart";
 import "package:flow/utils/utils.dart";
 import "package:logging/logging.dart";
+import "package:path/path.dart" as path;
 import "package:shared_preferences/shared_preferences.dart";
 
 final Logger _log = Logger("GracefulMigrations");
@@ -383,6 +386,51 @@ Future<void> migrateSimpleIconsToSlug() async {
     } catch (e) {
       _log.warning(
         "Failed to migrate Simple Icons to slugs for migration $migrationUuid",
+        e,
+      );
+    }
+  } catch (e) {
+    _log.warning(
+      "Failed to read migration status for migration $migrationUuid",
+      e,
+    );
+  }
+}
+
+/// The photo picked during setup used to be saved outside of
+/// [ObjectBox.imagesDirectory], where nothing reads it from.
+Future<void> migrateSetupProfilePhoto() async {
+  const String migrationUuid = "50f48216-6faf-4ed4-b234-5ea92f753d9e";
+
+  try {
+    final SharedPreferencesWithCache prefs =
+        await SharedPreferencesWithCache.create(
+          cacheOptions: SharedPreferencesWithCacheOptions(),
+        );
+
+    final ok = prefs.getString("flow.migration.$migrationUuid");
+
+    if (ok != null) return;
+
+    try {
+      for (final Profile profile in ObjectBox().box<Profile>().getAll()) {
+        final File old = File(
+          path.join(ObjectBox.appDataDirectory, profile.imagePath),
+        );
+        final File current = File(
+          path.join(ObjectBox.imagesDirectory, profile.imagePath),
+        );
+
+        if (!old.existsSync() || current.existsSync()) continue;
+
+        await current.parent.create(recursive: true);
+        await old.rename(current.path);
+      }
+
+      await prefs.setString("flow.migration.$migrationUuid", "ok");
+    } catch (e) {
+      _log.warning(
+        "Failed to migrate setup profile photo for migration $migrationUuid",
         e,
       );
     }
