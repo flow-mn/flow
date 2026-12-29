@@ -1,5 +1,8 @@
 # To-do
 
+- Build iOS with Xcode 27 before April 2027. From then on App Store Connect
+  refuses uploads built with an older SDK. `deploy-ios-builds.yaml` runs on
+  `macos-26`, which has Xcode 26.
 - Localize the iOS widget picker names and descriptions. They are hardcoded
   English in `ios/Flow Widgets/*.swift` (`configurationDisplayName` /
   `description`), while Android has Mongolian and Polish. The iOS names also
