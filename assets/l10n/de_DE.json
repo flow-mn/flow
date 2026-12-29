@@ -266,7 +266,7 @@
   "fileAttachment": "Datei",
   "fileAttachment.add": "Dateien hinzufügen",
   "fileAttachment.cleanupHangingFiles": "Ungenutzte Dateien löschen",
-  "fileAttachment.cleanupHangingFiles.description": "Diese Aktion löscht alle Dateianhänge, die mit keiner Transaktion verknüpft sind. Dateien werden nicht gelöscht, wenn sich die zugehörige Transaktion im Papierkorb befindet. Diese Aktion kann nicht rückgängig gemacht werden.",
+  "fileAttachment.cleanupHangingFiles.description": "Diese Aktion löscht alle Dateianhänge, die mit keiner Transaktion verknüpft sind, sowie Bilder, die nicht mehr als Symbol verwendet werden. Dateien werden nicht gelöscht, wenn sich die zugehörige Transaktion im Papierkorb befindet. Diese Aktion kann nicht rückgängig gemacht werden. Flow erledigt das außerdem einmal pro Woche automatisch.",
   "fileAttachment.cleanupHangingFiles.success": "Ungenutzte Dateien gelöscht: {count}",
   "fileAttachment.delete": "Datei löschen",
   "fileAttachment.delete.description": "Dies löscht die in Flow gespeicherte Kopie; die Originaldatei bleibt unverändert. Du kannst die Originaldatei später erneut hinzufügen, aber diese Aktion kann nicht rückgängig gemacht werden.",

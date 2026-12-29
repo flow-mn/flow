@@ -13,8 +13,16 @@
   also moves a transaction to another date, let go without dragging to select,
   [#800](https://github.com/flow-mn/flow/issues/800)
 
+### Changes
+
+* "Delete unused files" now also deletes icon images that are no longer in use,
+  and runs by itself once a week, [#801](https://github.com/flow-mn/flow/issues/801)
+* Backups no longer include icon images that aren't in use
+
 ### Fixes
 
+* Picking a new image for an icon and leaving without saving no longer breaks
+  the current icon
 * Wrapped no longer says "this month" when another period, such as a year, is
   selected
 * Deselecting every category or tag in the transaction filter now turns that

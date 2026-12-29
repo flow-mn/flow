@@ -18,6 +18,7 @@ import "package:flow/entity/transaction_filter_preset.dart";
 import "package:flow/entity/transaction_tag.dart";
 import "package:flow/entity/user_preferences.dart";
 import "package:flow/objectbox/objectbox.g.dart";
+import "package:flow/services/unused_files.dart";
 import "package:flutter/widgets.dart";
 import "package:logging/logging.dart";
 import "package:material_symbols_icons_flow/symbols.dart";
@@ -321,6 +322,8 @@ class ObjectBox {
   /// * BackupEntry
   Future<void> eraseMainData() async {
     _log.severe("Erasing all data, except for Profile and BackupEntry");
+
+    await UnusedFilesService().postponeCleanup();
 
     try {
       await Future.wait([

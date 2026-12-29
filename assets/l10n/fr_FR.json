@@ -266,7 +266,7 @@
   "fileAttachment": "Fichier",
   "fileAttachment.add": "Ajouter des fichiers",
   "fileAttachment.cleanupHangingFiles": "Supprimer les fichiers inutilisés",
-  "fileAttachment.cleanupHangingFiles.description": "Cette action supprimera toutes les pièces jointes qui ne sont liées à aucune transaction. Elle ne supprimera pas les fichiers si la transaction associée est dans la corbeille. Cette action est irréversible.",
+  "fileAttachment.cleanupHangingFiles.description": "Cette action supprimera toutes les pièces jointes qui ne sont liées à aucune transaction, ainsi que les images d'icônes qui ne sont plus utilisées. Elle ne supprimera pas les fichiers si la transaction associée est dans la corbeille. Cette action est irréversible. Flow le fait aussi automatiquement une fois par semaine.",
   "fileAttachment.cleanupHangingFiles.success": "Fichiers inutilisés supprimés : {count}",
   "fileAttachment.delete": "Supprimer le fichier",
   "fileAttachment.delete.description": "Cela supprimera la copie stockée dans Flow ; le fichier original ne sera pas affecté. Vous pourrez réajouter le fichier original plus tard, mais cette action est irréversible.",

@@ -266,7 +266,7 @@
   "fileAttachment": "Příloha",
   "fileAttachment.add": "Přidat soubory",
   "fileAttachment.cleanupHangingFiles": "Odstranit nepoužívané soubory",
-  "fileAttachment.cleanupHangingFiles.description": "Tato akce odstraní všechny přílohy, které nejsou spojeny s žádnou transakcí. Soubory nebudou odstraněny, pokud je související transakce v koši. Tato akce je nevratná.",
+  "fileAttachment.cleanupHangingFiles.description": "Tato akce odstraní všechny přílohy, které nejsou spojeny s žádnou transakcí, a obrázky ikon, které se už nepoužívají. Soubory nebudou odstraněny, pokud je související transakce v koši. Tato akce je nevratná. Flow to také dělá automaticky jednou týdně.",
   "fileAttachment.cleanupHangingFiles.success": "Smazáno nepoužitých souborů: {count}",
   "fileAttachment.delete": "Smazat soubor",
   "fileAttachment.delete.description": "Tímto se smaže kopie uložená v aplikaci Flow, původní soubor nebude ovlivněn. Tuto akci nelze vrátit zpět.",

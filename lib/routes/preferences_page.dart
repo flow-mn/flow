@@ -7,10 +7,10 @@ import "package:flow/routes/preferences/language_selection_sheet.dart";
 import "package:flow/routes/preferences/sections/haptics.dart";
 import "package:flow/routes/preferences/sections/lock_app.dart";
 import "package:flow/routes/preferences/sections/privacy.dart";
-import "package:flow/services/file_attachment.dart";
 import "package:flow/services/integrations/eny.dart";
 import "package:flow/services/local_auth.dart";
 import "package:flow/services/notifications.dart";
+import "package:flow/services/unused_files.dart";
 import "package:flow/services/user_preferences.dart";
 import "package:flow/theme/color_themes/registry.dart";
 import "package:flow/theme/flow_color_scheme.dart";
@@ -389,7 +389,7 @@ class PreferencesPageState extends State<PreferencesPage> {
     if (confirmation != true || !mounted) return;
 
     try {
-      final int deleted = await FileAttachmentService().deleteAllOrphans();
+      final int deleted = await UnusedFilesService().deleteAll();
 
       if (mounted) {
         context.showToast(

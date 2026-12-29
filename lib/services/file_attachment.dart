@@ -5,6 +5,7 @@ import "package:flow/entity/file_attachment.dart";
 import "package:flow/entity/transaction.dart";
 import "package:flow/objectbox.dart";
 import "package:flow/objectbox/objectbox.g.dart";
+import "package:flow/utils/was_changed_within.dart";
 import "package:logging/logging.dart";
 import "package:path/path.dart" as path;
 import "package:uuid/uuid.dart";
@@ -50,67 +51,60 @@ class FileAttachmentService {
     _markedForCleanupCheck.clear();
   }
 
-  Future<int> deleteAllOrphans() async {
-    int totalDeleted = 0;
-
-    final Set<String> registeredFilePaths = {};
+  Future<int> deleteAllOrphans({Duration minAge = Duration.zero}) async {
+    final List<File> unregistered;
 
     try {
-      final box = ObjectBox().box<FileAttachment>();
-      final allAttachments = box.getAll();
+      final Box<FileAttachment> box = ObjectBox().box<FileAttachment>();
 
-      registeredFilePaths.addAll(allAttachments.map((x) => x.filePath));
-
-      final List<bool> results = await Future.wait(
-        allAttachments.map(
-          (attachment) => deleteIfOrphan(attachment).catchError((_) => false),
-        ),
+      // Sync, since ObjectBox can deadlock when async writes overlap, and this
+      // also runs at launch
+      box.removeMany(
+        box
+            .getAll()
+            .where((attachment) => !wasChangedWithin(minAge, attachment.file))
+            .where(_isOrphan)
+            .map((attachment) => attachment.id)
+            .toList(),
       );
 
-      totalDeleted = results.where((result) => result).length;
-    } catch (e, stackTrace) {
-      _log.severe(
-        "Failed to delete all orphaned FileAttachments",
-        e,
-        stackTrace,
-      );
-    }
+      final Directory directory = Directory(ObjectBox.filesDirectory);
 
-    try {
-      final Directory parent = Directory(ObjectBox.filesDirectory);
-      final List<File> fileEntries = parent
-          .listSync(recursive: true)
+      if (!directory.existsSync()) return 0;
+
+      // Every attachment has its own folder, so there's no need to rely on file
+      // names, which can be equal but in different Unicode forms.
+      final Set<String> registeredFolders = box
+          .getAll()
+          .map((attachment) => path.normalize(attachment.file.parent.path))
+          .toSet();
+
+      unregistered = directory
+          .listSync(recursive: true, followLinks: false)
           .whereType<File>()
+          .where(
+            (file) =>
+                !registeredFolders.contains(path.normalize(file.parent.path)),
+          )
+          .where((file) => !wasChangedWithin(minAge, file))
           .toList();
-
-      for (final File file in fileEntries) {
-        if (!file.path.startsWith(ObjectBox.filesDirectory)) {
-          continue;
-        }
-
-        final String relativePath = path.relative(
-          file.path,
-          from: ObjectBox.appDataDirectory,
-        );
-
-        if (!registeredFilePaths.contains(relativePath)) {
-          try {
-            await file.delete();
-            totalDeleted += 1;
-          } catch (e, stackTrace) {
-            _log.warning(
-              "Failed to delete unregistered file at ${file.path}",
-              e,
-              stackTrace,
-            );
-          }
-        }
-      }
     } catch (e, stackTrace) {
-      _log.severe("Failed to cleanup unregistered files", e, stackTrace);
+      _log.severe("Failed to look for orphaned files", e, stackTrace);
+      return 0;
     }
 
-    return totalDeleted;
+    int deleted = 0;
+
+    for (final File file in unregistered) {
+      try {
+        await file.delete();
+        deleted++;
+      } catch (e, stackTrace) {
+        _log.warning("Failed to delete file at ${file.path}", e, stackTrace);
+      }
+    }
+
+    return deleted;
   }
 
   Future<bool> delete(FileAttachment fileAttachment) async {
@@ -134,21 +128,24 @@ class FileAttachmentService {
     }
   }
 
+  bool _isOrphan(FileAttachment fileAttachment) {
+    final QueryBuilder<Transaction> qb = ObjectBox().box<Transaction>().query();
+    qb.linkMany(
+      Transaction_.attachments,
+      FileAttachment_.uuid.equals(fileAttachment.uuid),
+    );
+    final Query<Transaction> query = qb.build();
+
+    try {
+      return query.count() == 0;
+    } finally {
+      query.close();
+    }
+  }
+
   Future<bool> deleteIfOrphan(FileAttachment fileAttachment) async {
     try {
-      final qb = ObjectBox().box<Transaction>().query();
-      qb.linkMany(
-        Transaction_.attachments,
-        FileAttachment_.uuid.equals(fileAttachment.uuid),
-      );
-      final query = qb.build();
-
-      final int count = query.count();
-      query.close();
-
-      if (count > 0) {
-        return false;
-      }
+      if (!_isOrphan(fileAttachment)) return false;
 
       return await delete(fileAttachment);
     } catch (e, stackTrace) {

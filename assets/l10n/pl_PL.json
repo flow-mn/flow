@@ -266,7 +266,7 @@
   "fileAttachment": "Plik",
   "fileAttachment.add": "Dodaj pliki",
   "fileAttachment.cleanupHangingFiles": "Usuń nieużywane pliki",
-  "fileAttachment.cleanupHangingFiles.description": "Ta akcja usunie wszystkie załączniki, które nie są połączone z żadną transakcją. Pliki powiązane z transakcjami w koszu nie zostaną usunięte. Ta czynność jest nieodwracalna.",
+  "fileAttachment.cleanupHangingFiles.description": "Ta akcja usunie wszystkie załączniki, które nie są połączone z żadną transakcją, oraz obrazy ikon, które nie są już używane. Pliki powiązane z transakcjami w koszu nie zostaną usunięte. Ta czynność jest nieodwracalna. Flow robi to też automatycznie raz w tygodniu.",
   "fileAttachment.cleanupHangingFiles.success": "Usunięto nieużywane pliki: {count}",
   "fileAttachment.delete": "Usuń plik",
   "fileAttachment.delete.description": "Spowoduje to usunięcie kopii przechowywanej w aplikacji Flow, oryginalny plik pozostanie nienaruszony. Możesz ponownie dodać oryginalny plik później, ale tej akcji nie da się cofnąć.",

@@ -266,7 +266,7 @@
   "fileAttachment": "File",
   "fileAttachment.add": "Add files",
   "fileAttachment.cleanupHangingFiles": "Delete unused files",
-  "fileAttachment.cleanupHangingFiles.description": "This action will delete all file attachments that are not linked to any transaction. This will not delete the files if the transaction associated is in the trash. This action is irreversible.",
+  "fileAttachment.cleanupHangingFiles.description": "This action will delete all file attachments that are not linked to any transaction, and icon images that are no longer in use. This will not delete the files if the transaction associated is in the trash. This action is irreversible. Flow also does this by itself once a week.",
   "fileAttachment.cleanupHangingFiles.success": "Unused files deleted: {count}",
   "fileAttachment.delete": "Delete file",
   "fileAttachment.delete.description": "This will delete the copy stored in Flow, the original file will be unaffected. You can re-add the original file later, but you cannot reverse this action.",

@@ -43,6 +43,7 @@ import "package:flow/services/notifications.dart";
 import "package:flow/services/recurring_transactions.dart";
 import "package:flow/services/sync.dart";
 import "package:flow/services/transactions.dart";
+import "package:flow/services/unused_files.dart";
 import "package:flow/services/user_preferences.dart";
 import "package:flow/services/home_widgets.dart";
 import "package:flow/theme/color_themes/registry.dart";
@@ -189,7 +190,15 @@ void main() async {
   runApp(const Flow());
 
   // Auto backup may export and touch iCloud, keep it off the first frame
-  SchedulerBinding.instance.addPostFrameCallback((_) {
+  SchedulerBinding.instance.addPostFrameCallback((_) async {
+    // Must finish before the auto backup starts copying the same files
+    try {
+      startupLog.fine("Cleaning up unused files");
+      await UnusedFilesService().cleanUpIfDue();
+    } catch (e, stackTrace) {
+      startupLog.severe("Failed to clean up unused files", e, stackTrace);
+    }
+
     try {
       startupLog.fine("Initializing SyncService");
       SyncService();

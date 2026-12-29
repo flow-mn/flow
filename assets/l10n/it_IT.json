@@ -266,7 +266,7 @@
   "fileAttachment": "File",
   "fileAttachment.add": "Aggiungi file",
   "fileAttachment.cleanupHangingFiles": "Elimina i file inutilizzati",
-  "fileAttachment.cleanupHangingFiles.description": "Questa azione eliminerà tutti gli allegati che non sono collegati ad alcuna transazione. Non verranno eliminati i file se la transazione associata si trova nel Cestino. Questa azione è irreversibile.",
+  "fileAttachment.cleanupHangingFiles.description": "Questa azione eliminerà tutti gli allegati che non sono collegati ad alcuna transazione e le immagini delle icone non più utilizzate. Non verranno eliminati i file se la transazione associata si trova nel Cestino. Questa azione è irreversibile. Flow lo fa anche automaticamente una volta alla settimana.",
   "fileAttachment.cleanupHangingFiles.success": "File inutilizzati eliminati: {count}",
   "fileAttachment.delete": "Elimina file",
   "fileAttachment.delete.description": "Questo eliminerà la copia archiviata in Flow; il file originale non verrà modificato. Puoi aggiungere di nuovo il file originale in seguito, ma non è possibile annullare questa azione.",

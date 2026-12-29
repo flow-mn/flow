@@ -266,7 +266,7 @@
   "fileAttachment": "文件",
   "fileAttachment.add": "添加文件",
   "fileAttachment.cleanupHangingFiles": "删除未使用的文件",
-  "fileAttachment.cleanupHangingFiles.description": "此动作将删除所有未链接至任何交易的文件附件。如果关联的交易在回收站中，将不会删除该文件。此操作无法撤销。",
+  "fileAttachment.cleanupHangingFiles.description": "此动作将删除所有未链接至任何交易的文件附件，以及不再使用的图标图片。如果关联的交易在回收站中，将不会删除该文件。此操作无法撤销。Flow 也会每周自动执行一次。",
   "fileAttachment.cleanupHangingFiles.success": "已删除未使用的文件：{count}",
   "fileAttachment.delete": "删除文件",
   "fileAttachment.delete.description": "这将删除存储在 Flow 中的副本，原始文件不受影响。您稍后可以重新加入原始文件，但无法撤销此删除动作。",
