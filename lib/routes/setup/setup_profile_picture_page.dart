@@ -93,9 +93,9 @@ class _SetupProfilePhotoPageState extends State<SetupProfilePhotoPage> {
 
     if (bytes == null) throw "";
 
-    final dataDirectory = ObjectBox.appDataDirectory;
-
-    final file = File(path.join(dataDirectory, widget.profileImagePath));
+    final file = File(
+      path.join(ObjectBox.imagesDirectory, widget.profileImagePath),
+    );
 
     try {
       await FileImage(file).evict();

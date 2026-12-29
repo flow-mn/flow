@@ -57,8 +57,8 @@ class FileAttachmentService {
     try {
       final Box<FileAttachment> box = ObjectBox().box<FileAttachment>();
 
-      // Sync, since ObjectBox can deadlock when async writes overlap, and this
-      // also runs at launch
+      // Sync, since ObjectBox can deadlock when many async writes overlap, and
+      // this also runs at launch
       box.removeMany(
         box
             .getAll()

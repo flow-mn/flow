@@ -18,10 +18,3 @@
   the filter used to show them, until #796 made that turn the filter off. A "No
   category" row in the category filter would bring it back. In
   `TransactionFilter`, an empty category list still means "no category".
-- `ObjectBox.eraseMainData` can hang forever, and with it any import or restore:
-  its 11 parallel `removeAllAsync` calls end up all waiting for the write lock.
-  In a test loop on macOS it got stuck within 6 rounds, while the same deletes
-  in one `runInTransactionAsync` ran 150 rounds fine.
-- The photo picked during setup never shows. `setup_profile_picture_page.dart`
-  saves it to `ObjectBox.appDataDirectory`, but it's read from
-  `ObjectBox.imagesDirectory`.
