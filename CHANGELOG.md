@@ -15,6 +15,8 @@
 
 ### Changes
 
+* Messages at the top of the screen can now be dismissed by swiping up, not just
+  sideways
 * "Delete unused files" now also deletes icon images that are no longer in use,
   and runs by itself once a week, [#801](https://github.com/flow-mn/flow/issues/801)
 * Backups no longer include icon images that aren't in use

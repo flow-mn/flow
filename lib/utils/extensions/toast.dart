@@ -1,6 +1,7 @@
 import "package:flow/l10n/localized_exception.dart";
 import "package:flow/prefs/local_preferences.dart";
 import "package:flow/theme/theme.dart";
+import "package:flow/widgets/general/toast_swipe_up_dismissible.dart";
 import "package:flutter/material.dart";
 import "package:flutter/services.dart";
 import "package:material_symbols_icons_flow/symbols.dart";
@@ -61,6 +62,12 @@ extension ToastHelper on BuildContext {
       icon: icon,
       autoCloseDuration: const Duration(seconds: 5),
       alignment: Alignment.topCenter,
+      animationBuilder: (context, animation, alignment, child) =>
+          DefaultToastificationTransition(
+            animation: animation,
+            alignment: alignment,
+            child: ToastSwipeUpDismissible(item: item, child: child),
+          ),
       primaryColor: colorScheme.primary,
       backgroundColor: colorScheme.surface,
       foregroundColor: colorScheme.onSurface,
