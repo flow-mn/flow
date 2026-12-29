@@ -23,6 +23,8 @@
 
 ### Fixes
 
+* [iOS] "Record a Transaction" in Shortcuts works again while the iPhone is
+  locked, so Wallet automations no longer wait for a tap, [#803](https://github.com/flow-mn/flow/issues/803)
 * Importing or restoring a backup no longer freezes at times while erasing the
   current data
 * The photo you pick during setup is now used as your profile picture. If you
