@@ -360,6 +360,12 @@
 		<string>ru</string>
 		<string>es</string>
 		<string>uk</string>
+		<string>cs</string>
+		<string>pl</string>
+		<string>be</string>
+		<string>fa</string>
+		<string>zh-Hans</string>
+		<string>zh-Hant</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>flow</string>

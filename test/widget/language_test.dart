@@ -41,6 +41,26 @@ void main() {
     ([Locale("mn", "MN")], Locale("mn", "MN")),
     ([Locale("de", "AT")], Locale("de", "DE")),
     ([Locale("pt", "BR"), Locale("pl", "PL")], Locale("pl", "PL")),
+    (
+      [
+        Locale.fromSubtags(
+          languageCode: "zh",
+          scriptCode: "Hant",
+          countryCode: "US",
+        ),
+      ],
+      Locale("zh", "TW"),
+    ),
+    (
+      [
+        Locale.fromSubtags(
+          languageCode: "zh",
+          scriptCode: "Hans",
+          countryCode: "TW",
+        ),
+      ],
+      Locale("zh", "CN"),
+    ),
   ]) {
     testWidgets("a device set to $device gets $expected", (tester) async {
       tester.platformDispatcher.localesTestValue = device;

@@ -38,6 +38,10 @@
 * Flow now opens in English, not Mongolian, when it isn't translated to your
   device's language. You can still pick Mongolian in Preferences > Language
 * The language picker now marks the language in use
+* iOS now also lists Czech, Polish, Belarusian, Persian and Chinese among Flow's
+  languages
+* Flow now opens in the right Chinese, Simplified or Traditional, whatever
+  region your device is set to
 * Moving a transaction past either end of the list no longer leaves it stuck
   there
 * Dragging an account or a transaction entry step down no longer leaves it one

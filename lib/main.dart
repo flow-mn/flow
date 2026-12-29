@@ -494,6 +494,14 @@ class FlowState extends State<Flow> {
                 flowSupportedLocalization.languageCode == locale.languageCode,
           ),
         )
+        // The script says which Chinese it is, the region may be anything
+        .map(
+          (locale) => switch ((locale.languageCode, locale.scriptCode)) {
+            ("zh", "Hant") => const Locale("zh", "TW"),
+            ("zh", "Hans") => const Locale("zh", "CN"),
+            _ => locale,
+          },
+        )
         .toList();
 
     final Locale overriddenLocale =
