@@ -165,6 +165,15 @@ class TransactionListTile extends StatelessWidget {
               ? "transaction.pending".t(context)
               : "transaction.pending.preapproved".t(context),
         ),
+      if (transaction.attachments.isNotEmpty)
+        WidgetSpan(
+          alignment: .middle,
+          child: Icon(
+            Symbols.attach_file_rounded,
+            size: 12.0,
+            semanticLabel: "transaction.attachments".t(context),
+          ),
+        ),
     ];
 
     final WidgetSpan? titleLeadingIconSpan = transaction.isRecurring
