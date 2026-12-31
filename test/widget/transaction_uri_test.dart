@@ -1,6 +1,8 @@
 import "dart:async";
+import "dart:convert";
 
 import "package:flow/data/flow_icon.dart";
+import "package:flow/data/transaction_multi_programmable_object.dart";
 import "package:flow/data/transaction_programmable_object.dart";
 import "package:flow/entity/account.dart";
 import "package:flow/entity/transaction.dart";
@@ -98,6 +100,30 @@ void main() {
   ]) {
     testWidgets("$query saves $expected", (tester) async {
       expect(await saveFromUri(tester, query), expected);
+    });
+  }
+
+  for (final (String? type, double amount, double expected) in [
+    (null, 42.0, -42.0),
+    (null, -42.0, -42.0),
+    ("expense", 42.0, -42.0),
+    ("income", 42.0, 42.0),
+    ("income", -42.0, 42.0),
+  ]) {
+    test("batch with type $type and amount $amount saves $expected", () {
+      ObjectBox().box<Transaction>().removeAll();
+
+      final String json = jsonEncode({
+        "t": [
+          {"type": ?type, "amount": amount, "fromAccountUuid": account.uuid},
+        ],
+      });
+
+      TransactionMultiProgrammableObject.fromUri(
+        Uri(path: "/transaction/batch-import", queryParameters: {"json": json}),
+      )!.save();
+
+      expect(ObjectBox().box<Transaction>().getAll().single.amount, expected);
     });
   }
 }

@@ -55,7 +55,8 @@
           "income",
           "transfer",
           null
-        ]
+        ],
+        "description": "Type of the transaction. If not provided, it's an expense. The sign of the amount doesn't matter."
       },
       "transactionDate": {
         "type": [
