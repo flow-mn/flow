@@ -212,9 +212,6 @@ class _AccountsTabState extends State<AccountsTab>
     int oldIndex,
     int newIndex,
   ) {
-    if (oldIndex < newIndex) {
-      newIndex -= 1;
-    }
     final removed = currentAccounts.removeAt(oldIndex);
     currentAccounts.insert(newIndex, removed);
 

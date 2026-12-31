@@ -5,6 +5,7 @@ import "package:file_picker/file_picker.dart";
 import "package:flow/l10n/extensions.dart";
 import "package:flow/routes/utils/crop_square_image_page.dart";
 import "package:flow/utils/extensions/toast.dart";
+import "package:flow/utils/is_desktop.dart";
 import "package:flutter/material.dart";
 import "package:go_router/go_router.dart";
 import "package:image_picker/image_picker.dart";
@@ -14,49 +15,46 @@ import "package:path_provider/path_provider.dart";
 final Logger _log = Logger("PickFile");
 
 Future<File?> pickImportFile({String? dialogTitle}) async {
-  await _clearPickerCache();
+  await clearPickerCache();
 
-  FilePickerResult? result = await FilePicker.platform.pickFiles(
+  final PlatformFile? file = await FilePicker.pickFile(
     dialogTitle: dialogTitle ?? "sync.import.pickFile".tr(),
     initialDirectory: await getApplicationDocumentsDirectory()
         .then<String?>((value) => value.path)
         .catchError((_) => null),
-    type: FileType.any,
-    allowMultiple: false,
   );
 
-  if (result == null) {
+  if (file == null) {
     return null;
   }
 
-  return File(result.files.single.path!);
+  return File(file.path!);
 }
 
 Future<List<XFile>?> pickFiles() async {
-  await _clearPickerCache();
+  await clearPickerCache();
 
-  FilePickerResult? result = await FilePicker.platform.pickFiles(
+  final List<PlatformFile> files = await FilePicker.pickFiles(
     dialogTitle: "fileAttachment.pick".tr(),
     initialDirectory: await getApplicationDocumentsDirectory()
         .then<String?>((value) => value.path)
         .catchError((_) => null),
-    type: FileType.any,
-    allowMultiple: true,
   );
 
-  if (result == null) {
+  if (files.isEmpty) {
     return null;
   }
 
-  return result.files.map((platformFile) => platformFile.xFile).toList();
+  return files.map((platformFile) => platformFile.xFile).toList();
 }
 
-/// Android only, on iOS the plugin clears the whole temp directory itself
-Future<void> _clearPickerCache() async {
-  if (!Platform.isAndroid) return;
+/// On mobile, picking hands over a copy, which for a backup is plaintext. On
+/// desktop it's the user's own file.
+Future<void> clearPickerCache() async {
+  if (isDesktop()) return;
 
   try {
-    await FilePicker.platform.clearTemporaryFiles();
+    await FilePicker.clearTemporaryFiles();
   } catch (e) {
     _log.warning("Failed to clear file picker cache", e);
   }

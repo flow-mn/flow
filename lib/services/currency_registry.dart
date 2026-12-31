@@ -822,6 +822,7 @@ class CurrencyRegistryService {
     CurrencyData.crypto(name: "Litecoin", code: "LTC", decimalDigits: 9),
     CurrencyData.crypto(name: "Hedera", code: "HBAR", decimalDigits: 9),
     CurrencyData.crypto(name: "Monero", code: "XMR", decimalDigits: 9),
+    CurrencyData.crypto(name: "Nano", code: "XNO", decimalDigits: 9),
     CurrencyData.crypto(name: "Dai", code: "DAI", decimalDigits: 9),
     CurrencyData.crypto(name: "Polkadot", code: "DOT", decimalDigits: 9),
     CurrencyData.crypto(name: "Uniswap", code: "UNI", decimalDigits: 9),

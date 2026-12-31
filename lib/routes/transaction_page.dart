@@ -154,6 +154,7 @@ class _TransactionPageState extends State<TransactionPage> {
 
   Account? _selectedAccount;
   Category? _selectedCategory;
+  bool _categoryPicked = false;
 
   Account? _selectedAccountTransferTo;
 
@@ -186,6 +187,8 @@ class _TransactionPageState extends State<TransactionPage> {
 
   late final bool enableGeo;
 
+  late final TransactionEntryFlow _entryFlow;
+
   late final MapController? _mapController;
 
   bool get crossCurrencyTransfer =>
@@ -202,7 +205,8 @@ class _TransactionPageState extends State<TransactionPage> {
 
     final accounts = ObjectBox().getAccounts();
     final categories = ObjectBox().getCategories();
-    final transactionEntryFlow = UserPreferencesService().transactionEntryFlow;
+
+    _entryFlow = UserPreferencesService().transactionEntryFlow;
 
     if (widget.isNewTransaction) {
       _currentlyEditing = null;
@@ -222,11 +226,7 @@ class _TransactionPageState extends State<TransactionPage> {
       _initialTransactionDate =
           widget.params?.transactionDate ?? DateTime.now();
       _transactionType = widget.params?.type ?? TransactionType.expense;
-      _amount = switch (_transactionType) {
-        .transfer => widget.params?.amount?.abs() ?? 0.0,
-        .expense => -(widget.params?.amount ?? 0.0),
-        .income => widget.params?.amount?.abs() ?? 0.0,
-      };
+      _amount = _signed(widget.params?.amount ?? 0.0);
       _selectedAccountTransferTo = widget.params?.toAccountUuid == null
           ? null
           : accounts.firstWhereOrNull(
@@ -289,6 +289,8 @@ class _TransactionPageState extends State<TransactionPage> {
       }
     }
 
+    _categoryPicked = _selectedCategory != null;
+
     enableGeo = LocalPreferences().enableGeo.get();
 
     _mapController = enableGeo ? MapController() : null;
@@ -297,7 +299,7 @@ class _TransactionPageState extends State<TransactionPage> {
 
     if (widget.isNewTransaction) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        _orchestrateFlow(transactionEntryFlow);
+        _orchestrateFlow(_entryFlow);
       });
     }
   }
@@ -386,6 +388,10 @@ class _TransactionPageState extends State<TransactionPage> {
                         currency: _selectedAccount?.currency,
                         transactionDate: _transactionDate,
                         fallbackTitle: fallbackTitle,
+                        suggestTitles: _entryFlow.suggestTitles,
+                        onCategorySuggested: _canFillCategoryFromTitle
+                            ? _fillCategoryFromTitle
+                            : null,
                         onSubmitted: (_) => save(),
                       ),
                       Center(
@@ -1128,6 +1134,7 @@ class _TransactionPageState extends State<TransactionPage> {
       if (result != null) {
         setState(() {
           _selectedCategory = result.value;
+          _categoryPicked = true;
         });
       }
 
@@ -1135,6 +1142,17 @@ class _TransactionPageState extends State<TransactionPage> {
     }
 
     return false;
+  }
+
+  /// The user's own choice always wins, "No category" included, but a category
+  /// that came from a title follows the title when another one is picked.
+  bool get _canFillCategoryFromTitle =>
+      _entryFlow.fillCategoryFromTitle && !isTransfer && !_categoryPicked;
+
+  void _fillCategoryFromTitle(Category? category) {
+    setState(() {
+      _selectedCategory = category;
+    });
   }
 
   void selectTransactionDate() async {

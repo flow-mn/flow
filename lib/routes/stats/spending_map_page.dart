@@ -8,6 +8,7 @@ import "package:flow/utils/primary_currency_dependent_state.dart";
 import "package:flow/utils/utils.dart";
 import "package:flow/widgets/general/frame.dart";
 import "package:flow/widgets/general/money_text.dart";
+import "package:flow/widgets/general/money_text_builder.dart";
 import "package:flow/widgets/general/spinner.dart";
 import "package:flow/widgets/stats/missing_rates_notice.dart";
 import "package:flow/widgets/stats/stats_app_bar.dart";
@@ -168,22 +169,21 @@ class _SpendingMapPageState extends State<SpendingMapPage>
                     ? 0.0
                     : place.total / maxTotal;
                 final double size = 16.0 + 34.0 * factor;
-                final String label = Money(
-                  place.total,
-                  primaryCurrency,
-                ).formatted;
 
                 return Marker(
                   point: place.center,
                   width: size,
                   height: size,
-                  child: Tooltip(
-                    message: label,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: marker.withAlpha(0x59),
-                        border: Border.all(color: marker, width: 1.5),
+                  child: MoneyTextBuilder(
+                    money: Money(place.total, primaryCurrency),
+                    builder: (context, label, _) => Tooltip(
+                      message: label,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: marker.withAlpha(0x59),
+                          border: Border.all(color: marker, width: 1.5),
+                        ),
                       ),
                     ),
                   ),

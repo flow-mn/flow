@@ -57,6 +57,8 @@ Check out the supported [JSON Schema file in schemas folder](./schemas/programma
 
 Currencies are based on the account, so there's no way to specify it at the moment.
 
+Transactions are expenses unless you set `type` to `income` or `transfer`.
+
 ### Adding single transaction
 
 When adding single transactions, properties must be provided as query params.
@@ -116,7 +118,7 @@ Please read [Contribuition guide](./CONTRIBUTING.md), and
 
 Other:
 
-* JDK 11 or later if you're gonna build for Android
+* JDK 17 or later if you're gonna build for Android
 * [XCode](https://developer.apple.com/xcode/) if you're gonna build for iOS/macOS
 * To run tests on your machine, see [Testing](#testing)
 
@@ -130,7 +132,7 @@ dynamic libraries.
 
 Install ObjectBox dynamic libraries[^3]:
 
-`bash <(curl -s https://raw.githubusercontent.com/objectbox/objectbox-dart/main/install.sh)`
+`bash <(curl -s https://raw.githubusercontent.com/objectbox/objectbox-dart/v5.3.2/install.sh)`
 
 Run tests with: `flutter test`
 

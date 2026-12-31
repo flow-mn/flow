@@ -148,51 +148,54 @@ class HomePageState extends State<HomePage>
         },
         child: Focus(
           autofocus: true,
-          child: PieCanvas(
-            theme: context.pieTheme,
-            child: Stack(
-              children: [
-                Scaffold(
-                  body: TabBarView(
-                    controller: _tabController,
-                    children: [
-                      HomeTab(scrollController: _homeTabScrollController),
-                      const StatsTab(),
-                      const SafeArea(child: AccountsTab()),
-                      const SafeArea(child: ProfileTab()),
-                    ],
+          child: Material(
+            type: .transparency,
+            child: PieCanvas(
+              theme: context.pieTheme,
+              child: Stack(
+                children: [
+                  Scaffold(
+                    body: TabBarView(
+                      controller: _tabController,
+                      children: [
+                        HomeTab(scrollController: _homeTabScrollController),
+                        const StatsTab(),
+                        const SafeArea(child: AccountsTab()),
+                        const SafeArea(child: ProfileTab()),
+                      ],
+                    ),
                   ),
-                ),
-                Positioned(
-                  bottom: 16.0,
-                  left: 0.0,
-                  right: 0.0,
-                  child: SafeArea(
-                    child: IgnorePointer(
-                      ignoring: hideBottomNav,
-                      child: AnimatedSlide(
-                        offset: Offset(0.0, hideBottomNav ? 2.0 : 0.0),
-                        duration: const Duration(milliseconds: 100),
-                        child: Frame(
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Navbar(
-                                onTap: (i) => _navigateTo(i),
-                                activeIndex: _currentIndex,
-                              ),
-                              NewTransactionButton(
-                                onActionTap: (type) =>
-                                    _newTransactionPage(type),
-                              ),
-                            ],
+                  Positioned(
+                    bottom: 16.0,
+                    left: 0.0,
+                    right: 0.0,
+                    child: SafeArea(
+                      child: IgnorePointer(
+                        ignoring: hideBottomNav,
+                        child: AnimatedSlide(
+                          offset: Offset(0.0, hideBottomNav ? 2.0 : 0.0),
+                          duration: const Duration(milliseconds: 100),
+                          child: Frame(
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                Navbar(
+                                  onTap: (i) => _navigateTo(i),
+                                  activeIndex: _currentIndex,
+                                ),
+                                NewTransactionButton(
+                                  onActionTap: (type) =>
+                                      _newTransactionPage(type),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

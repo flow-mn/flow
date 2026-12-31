@@ -45,7 +45,9 @@ extension Casings on String {
         .join(" ");
   }
 
-  String get digitsObscured => replaceAll(RegExp(r"\d"), "*");
+  /// Covers all digits, since `\d` misses the ones Persian amounts use.
+  String get digitsObscured =>
+      replaceAll(RegExp(r"\p{Nd}", unicode: true), "*");
 
   /// Removes leading zeroes from a string.
   ///

@@ -138,6 +138,11 @@ Future<File> generateBackupZipV2({Function(double)? onProgress}) async {
     ).listSync(followLinks: false, recursive: false);
     final List<File> pngsList = filesList
         .where((file) => path.extension(file.path).toLowerCase() == ".png")
+        // Icons refer to the file name, and profiles have the same UUID
+        .where(
+          (file) =>
+              jsonContent.contains(path.basenameWithoutExtension(file.path)),
+        )
         .map((file) => File(file.path))
         .toList();
 

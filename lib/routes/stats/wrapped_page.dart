@@ -45,7 +45,7 @@ class _WrappedPageState extends State<WrappedPage>
   /// compare it against its trailing periods (see [_recentPeriods]).
   TimeRange range = TimeRange.thisMonth();
 
-  List<Transaction> thisMonthTransactions = [];
+  List<Transaction> rangeTransactions = [];
   TrendsReport? trends;
 
   Category? topCategory;
@@ -99,7 +99,7 @@ class _WrappedPageState extends State<WrappedPage>
                         crossAxisAlignment: .start,
                         children: [
                           const SizedBox(height: 8.0),
-                          if (thisMonthTransactions.isEmpty)
+                          if (rangeTransactions.isEmpty)
                             StatsEmptyState(
                               message:
                                   "tabs.stats.analytics.wrapped.noTransactions"
@@ -177,8 +177,8 @@ class _WrappedPageState extends State<WrappedPage>
         valueStyle: TextStyle(color: accent, fontWeight: FontWeight.bold),
       ),
       subtitle: "tabs.stats.analytics.wrapped.categorySubtitle".t(context, {
-        "current": _format(Money(current, primaryCurrency)),
-        "typical": _format(Money(avg, primaryCurrency)),
+        "current": Money(current, primaryCurrency).formatPrivacyAware(),
+        "typical": Money(avg, primaryCurrency).formatPrivacyAware(),
       }),
       child: MiniBars(values: topCategoryHistory, highlightColor: accent),
     );
@@ -230,7 +230,10 @@ class _WrappedPageState extends State<WrappedPage>
             "title":
                 biggestExpense!.title ??
                 "tabs.stats.analytics.untitled".t(context),
-            "amount": _format(Money(biggestExpenseConverted, primaryCurrency)),
+            "amount": Money(
+              biggestExpenseConverted,
+              primaryCurrency,
+            ).formatPrivacyAware(),
             "date": biggestExpense!.transactionDate.toMoment().format("MMM D"),
           });
 
@@ -239,7 +242,7 @@ class _WrappedPageState extends State<WrappedPage>
       label: "tabs.stats.analytics.wrapped.label.shape".t(context),
       title: EmphasizedText(
         template: "tabs.stats.analytics.wrapped.medianPurchase".t(context),
-        value: _format(median.abs()),
+        value: median.abs().formatPrivacyAware(),
       ),
       subtitle: biggestLine,
     );
@@ -247,17 +250,6 @@ class _WrappedPageState extends State<WrappedPage>
 
   void _onFormattingChanged() {
     if (mounted) setState(() {});
-  }
-
-  /// Formats [money] for use inside sentences, honoring privacy mode.
-  String _format(Money money) {
-    final String text = money.formatMoney(
-      useCurrencySymbol: LocalPreferences().useCurrencySymbol.get(),
-    );
-
-    return TransitiveLocalPreferences().sessionPrivacyMode.get()
-        ? text.digitsObscured
-        : text;
   }
 
   @override
@@ -279,7 +271,7 @@ class _WrappedPageState extends State<WrappedPage>
         previous.add(await ObjectBox().flowByCategories(range: period));
       }
 
-      thisMonthTransactions = await ObjectBox().transcationsByRange(
+      rangeTransactions = await ObjectBox().transcationsByRange(
         periods.first,
         includeTransfers: false,
       );
@@ -287,7 +279,7 @@ class _WrappedPageState extends State<WrappedPage>
       trends = TrendsReport(
         rates: rates,
         primaryCurrency: primaryCurrency,
-        transactions: thisMonthTransactions,
+        transactions: rangeTransactions,
       );
 
       final bool topCategoryMissing = _computeTopCategory(current, previous);
@@ -300,7 +292,8 @@ class _WrappedPageState extends State<WrappedPage>
     }
   }
 
-  /// Picks the biggest expense category this month and its 3-month average.
+  /// Picks the biggest expense category in [range] and its average over the
+  /// preceding periods.
   ///
   /// Returns whether any currency conversion was skipped.
   bool _computeTopCategory(
@@ -324,7 +317,7 @@ class _WrappedPageState extends State<WrappedPage>
     topCategoryCurrent = topExpense;
 
     // Merging swallows unconvertible foreign currency (sets hasMissingData
-    // rather than throwing), so check every month's flows to surface the
+    // rather than throwing), so check every period's flows to surface the
     // "amounts were skipped" banner when the numbers are under-counted.
     final bool missing = [current, ...previous].any(
       (analytics) => analytics.flow.values.any(
@@ -367,7 +360,7 @@ class _WrappedPageState extends State<WrappedPage>
     Transaction? biggest;
     double biggestAmount = 0.0;
 
-    for (final Transaction transaction in thisMonthTransactions) {
+    for (final Transaction transaction in rangeTransactions) {
       if (transaction.type != TransactionType.expense) continue;
 
       final double? converted = transaction.money.tryConvertAmount(

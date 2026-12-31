@@ -59,10 +59,10 @@ class _WrappedTileState extends State<WrappedTile>
                   : "tabs.stats.analytics.wrapped.tileTeaser")
               .t(context, {
                 "count": entryCount,
-                "amount": _format(
-                  Money(biggestExpense, primaryCurrency),
-                  compact: true,
-                ),
+                "amount": Money(
+                  biggestExpense,
+                  primaryCurrency,
+                ).formatPrivacyAware(compact: true),
               });
 
     return Surface(
@@ -118,18 +118,6 @@ class _WrappedTileState extends State<WrappedTile>
 
   void _onFormattingChanged() {
     if (mounted) setState(() {});
-  }
-
-  /// Formats [money] for use inside sentences, honoring privacy mode.
-  String _format(Money money, {bool compact = false}) {
-    final String text = money.formatMoney(
-      compact: compact,
-      useCurrencySymbol: LocalPreferences().useCurrencySymbol.get(),
-    );
-
-    return TransitiveLocalPreferences().sessionPrivacyMode.get()
-        ? text.digitsObscured
-        : text;
   }
 
   @override

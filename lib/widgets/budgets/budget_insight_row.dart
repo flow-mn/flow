@@ -2,6 +2,7 @@ import "package:flow/data/budget_progress.dart";
 import "package:flow/data/money.dart";
 import "package:flow/l10n/extensions.dart";
 import "package:flow/theme/theme.dart";
+import "package:flow/widgets/general/money_text_builder.dart";
 import "package:flutter/material.dart";
 import "package:material_symbols_icons_flow/symbols.dart";
 
@@ -39,9 +40,17 @@ class BudgetInsightRow extends StatelessWidget {
           Icon(iconFor(progress.primaryInsight), color: tint, size: 20.0),
           const SizedBox(width: 12.0),
           Expanded(
-            child: Text(
-              messageFor(context, progress, omitName: omitName),
-              style: context.textTheme.bodyMedium,
+            child: MoneyTextBuilder(
+              money: amountFor(progress),
+              builder: (context, amount, _) => Text(
+                messageFor(
+                  context,
+                  progress,
+                  amount: amount,
+                  omitName: omitName,
+                ),
+                style: context.textTheme.bodyMedium,
+              ),
             ),
           ),
         ],
@@ -66,9 +75,23 @@ class BudgetInsightRow extends StatelessWidget {
     BudgetInsightType.underspending => Symbols.savings_rounded,
   };
 
+  /// The amount [messageFor] mentions, if any.
+  static Money? amountFor(BudgetProgress progress) =>
+      switch (progress.primaryInsight) {
+        BudgetInsightType.over => progress.overBy,
+        BudgetInsightType.nearingLimit => null,
+        BudgetInsightType.overpacing => Money(
+          progress.limit.amount * (progress.projectedRatio - 1),
+          progress.currency,
+        ),
+        BudgetInsightType.onTrack ||
+        BudgetInsightType.underspending => progress.remaining,
+      };
+
   static String messageFor(
     BuildContext context,
     BudgetProgress progress, {
+    required String amount,
     bool omitName = false,
   }) {
     final String suffix = omitName ? ".short" : "";
@@ -76,7 +99,7 @@ class BudgetInsightRow extends StatelessWidget {
 
     return switch (progress.primaryInsight) {
       BudgetInsightType.over => "budget.insight.over$suffix".t(context, {
-        "amount": progress.overBy.formatted,
+        "amount": amount,
         "name": name,
       }),
       BudgetInsightType.nearingLimit => "budget.insight.nearingLimit$suffix".t(
@@ -89,22 +112,18 @@ class BudgetInsightRow extends StatelessWidget {
           "days": "${progress.daysLeft < 1 ? 1 : progress.daysLeft}",
         },
       ),
-      BudgetInsightType.overpacing =>
-        "budget.insight.overpacing$suffix".t(context, {
-          "name": name,
-          "amount": Money(
-            progress.limit.amount * (progress.projectedRatio - 1),
-            progress.currency,
-          ).formatted,
-        }),
+      BudgetInsightType.overpacing => "budget.insight.overpacing$suffix".t(
+        context,
+        {"name": name, "amount": amount},
+      ),
       BudgetInsightType.onTrack => "budget.insight.onTrack$suffix".t(context, {
         "name": name,
-        "amount": progress.remaining.formatted,
+        "amount": amount,
       }),
       BudgetInsightType.underspending =>
         "budget.insight.underspending$suffix".t(context, {
           "name": name,
-          "amount": progress.remaining.formatted,
+          "amount": amount,
         }),
     };
   }

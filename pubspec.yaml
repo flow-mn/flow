@@ -3,7 +3,7 @@ description: A personal finance managing app
 
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-version: "0.26.0+365"
+version: "0.27.0+367"
 
 environment:
     sdk: ">=3.10.0 <4.0.0"
@@ -17,39 +17,39 @@ dependencies:
     connectivity_plus: ^7.0.0
     crop_image: ^1.0.17
     cross_file: ^0.3.5+2
-    csv: ^6.0.0
+    csv: ^9.0.0
     decimal: ^3.2.6
-    desktop_drop: ^0.7.0
+    desktop_drop: ^0.8.4
     dashed_border: ^1.0.2
-    file_picker: ^10.3.10
-    file_saver: ^0.3.1
+    file_picker: ^13.6.3
+    file_saver: ^0.9.1
     fl_chart: ^1.1.1
     flutter:
         sdk: flutter
-    flutter_app_group_directory: ^1.1.0
+    flutter_app_group_directory: ^2.0.0
     flutter_contacts: ^2.0.0
     flutter_dynamic_icon_plus:
         git:
             url: https://github.com/sadespresso/flutter_dynamic_icon_plus.git
-    flutter_local_notifications: ^21.0.0
+    flutter_local_notifications: ^23.2.0
     flutter_localizations:
         sdk: flutter
     flutter_map: ^8.2.2
     flutter_quill: ^11.5.0
     flutter_slidable: ^4.0.3
-    flutter_staggered_grid_view: ^0.7.0
+    flutter_staggered_grid_view: ^0.9.0
     flutter_timezone: ^5.0.1
     fuzzywuzzy: ^1.2.0
     geolocator: ^14.0.2
-    go_router: ^17.1.0
-    home_widget: ^0.9.3
+    go_router: ^17.5.0
+    home_widget: ^0.11.0
     http: ^1.5.0
     icloud_storage: ^2.2.0
     image_picker: ^1.2.1
     in_app_review: ^2.0.11
     intl: ^0.20.2
     json_annotation: ^4.11.0
-    latlong2: ^0.9.1
+    latlong2: ^0.10.1
     local_auth: ^3.0.0
     local_hero: ^0.3.0
     local_settings: ^1.0.0
@@ -63,19 +63,19 @@ dependencies:
     objectbox: ^5.1.0
     objectbox_flutter_libs: ^5.1.0
     open_app_file: ^4.0.4
-    package_info_plus: ^9.0.0
-    pasteboard: ^0.5.0
+    package_info_plus: ^10.2.2
+    pasteboard: ^0.6.2
     path: ^1.9.1
     path_provider: ^2.1.5
     pdf: ^3.12.0
-    permission_handler: ^12.0.1
-    pie_menu: ^3.8.3
+    permission_handler: ^13.1.1
+    pie_menu: ^4.0.2
     recurrence: ^0.3.0
     shake: ^3.0.0
-    share_plus: ^12.0.1
+    share_plus: ^13.3.1
     shared_preferences: ^2.5.4
     simple_icons_flow: ^16.23.0
-    smooth_page_indicator: ^2.0.1
+    smooth_page_indicator: ^3.0.0
     timezone: ^0.11.0
     toastification: ^3.0.3
     url_launcher: ^6.3.2
@@ -92,9 +92,9 @@ dev_dependencies:
     flutter_test:
         sdk: flutter
     json_serializable: ^6.11.1
+    shared_preferences_platform_interface: ^2.4.2
     objectbox_generator: ^5.1.0
-    openai_dart: ^1.0.1
-    test: ^1.26.3
+    openai_dart: ^14.0.0
 
 flutter:
     generate: true

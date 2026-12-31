@@ -10,7 +10,9 @@ import "package:flow/services/user_preferences.dart";
 import "package:flow/utils/utils.dart";
 import "package:flow/widgets/transaction_list_tile.dart";
 import "package:flow/widgets/transactions_selection_controller.dart";
+import "package:flutter/gestures.dart";
 import "package:flutter/material.dart";
+import "package:flutter/services.dart";
 import "package:flutter_slidable/flutter_slidable.dart";
 import "package:moment_dart/moment_dart.dart";
 
@@ -21,6 +23,8 @@ enum GroupedTransactionsListViewType {
   sliverReorderable(true);
 
   final bool isSliver;
+
+  bool get isReorderable => this == reorderable || this == sliverReorderable;
 
   const GroupedTransactionsListViewType(this.isSliver);
 }
@@ -66,9 +70,9 @@ class GroupedTransactionsListView extends StatefulWidget {
 
   final TransactionGroupRange? groupBy;
 
-  /// Set this to [true] to make it always unobscured
+  /// Set this to [true] to make it always obscured
   ///
-  /// Set this to [false] to make it always obscured
+  /// Set this to [false] to make it always unobscured
   ///
   /// Set this to [null] to use the default behavior
   final bool? overrideObscure;
@@ -77,7 +81,8 @@ class GroupedTransactionsListView extends StatefulWidget {
 
   /// When provided, tiles render with selection affordances and tapping the
   /// leading icon (or any tap when selection is active) toggles selection.
-  /// Reordering is suppressed while selection is active.
+  /// So does a long press, which in a reorderable list has to be let go without
+  /// dragging. Reordering is suppressed while selection is active.
   final TransactionsSelectionController? selectionController;
 
   const GroupedTransactionsListView({
@@ -107,6 +112,12 @@ class GroupedTransactionsListView extends StatefulWidget {
 class _GroupedTransactionsListViewState
     extends State<GroupedTransactionsListView> {
   late bool globalPrivacyMode;
+
+  Offset _touchedAt = Offset.zero;
+
+  Transaction? _held;
+  Offset _heldFrom = Offset.zero;
+  bool _heldMoved = false;
 
   Widget? get header => widget.mainHeader;
 
@@ -180,58 +191,68 @@ class _GroupedTransactionsListViewState
         widget.groupHeaderPadding ??
         const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0);
 
-    Widget itemBuilder(BuildContext context, int index) =>
-        switch (flattened[index]) {
-          (Padding widgetWithPadding) => Container(
-            key: const ValueKey("footer"),
-            child: widgetWithPadding,
-          ),
-          (Key key, Widget header) => Padding(
-            key: key,
-            padding: index == 0
-                ? (widget.mainHeaderPadding ?? headerPadding)
-                : headerPadding,
-            child: header,
-          ),
-          (Transaction transaction) => ReorderableDelayedDragStartListener(
-            index: index,
-            key: ValueKey(transaction.uuid),
-            enabled: widget.selectionController?.active != true,
-            child: TransactionListTile(
-              key: ValueKey(transaction.id),
-              combineTransfers: combineTransfers,
-              transaction: transaction,
-              dismissibleKey: ValueKey(transaction.id),
-              moveToTrashFn: () => _moveToTrash(transaction),
-              recoverFromTrashFn: () => transaction.recoverFromTrashBin(),
-              confirmFn: ([bool confirm = true]) {
-                final bool updateTransactionDate = LocalPreferences()
-                    .pendingTransactions
-                    .updateDateUponConfirmation
-                    .get();
+    Widget itemBuilder(
+      BuildContext context,
+      int index,
+    ) => switch (flattened[index]) {
+      (Padding widgetWithPadding) => Container(
+        key: const ValueKey("footer"),
+        child: widgetWithPadding,
+      ),
+      (Key key, Widget header) => Padding(
+        key: key,
+        padding: index == 0
+            ? (widget.mainHeaderPadding ?? headerPadding)
+            : headerPadding,
+        child: header,
+      ),
+      (Transaction transaction) => ReorderableDelayedDragStartListener(
+        index: index,
+        key: ValueKey(transaction.uuid),
+        enabled: widget.selectionController?.active != true,
+        child: Listener(
+          onPointerDown: _onPointerDown,
+          onPointerMove: _onPointerMove,
+          child: TransactionListTile(
+            key: ValueKey(transaction.id),
+            combineTransfers: combineTransfers,
+            transaction: transaction,
+            dismissibleKey: ValueKey(transaction.id),
+            moveToTrashFn: () => _moveToTrash(transaction),
+            recoverFromTrashFn: () => transaction.recoverFromTrashBin(),
+            confirmFn: ([bool confirm = true]) {
+              final bool updateTransactionDate = LocalPreferences()
+                  .pendingTransactions
+                  .updateDateUponConfirmation
+                  .get();
 
-                if (confirm) {
-                  unawaited(
-                    transaction.confirmPrompted(context, updateTransactionDate),
-                  );
-                } else {
-                  transaction.confirm(false, updateTransactionDate);
-                }
-              },
-              duplicateFn: () => transaction.duplicate(),
-              overrideObscure: widget.overrideObscure,
-              groupRange: widget.groupBy,
-              selectionActive: widget.selectionController?.active ?? false,
-              selected:
-                  widget.selectionController?.contains(transaction.uuid) ??
-                  false,
-              onSelectionToggle: widget.selectionController == null
-                  ? null
-                  : () => widget.selectionController!.toggle(transaction),
-            ),
+              if (confirm) {
+                unawaited(
+                  transaction.confirmPrompted(context, updateTransactionDate),
+                );
+              } else {
+                transaction.confirm(false, updateTransactionDate);
+              }
+            },
+            duplicateFn: () => transaction.duplicate(),
+            overrideObscure: widget.overrideObscure,
+            groupRange: widget.groupBy,
+            selectionActive: widget.selectionController?.active ?? false,
+            selected:
+                widget.selectionController?.contains(transaction.uuid) ?? false,
+            onSelectionToggle: widget.selectionController == null
+                ? null
+                : () => widget.selectionController!.toggle(transaction),
+            onLongPress:
+                widget.selectionController == null ||
+                    widget.listType.isReorderable
+                ? null
+                : () => widget.selectionController!.toggle(transaction),
           ),
-          (_) => Container(),
-        };
+        ),
+      ),
+      (_) => Container(),
+    };
 
     final Widget list = switch (widget.listType) {
       GroupedTransactionsListViewType.list => ListView.builder(
@@ -249,12 +270,18 @@ class _GroupedTransactionsListViewState
           buildDefaultDragHandles: false,
           itemCount: flattened.length,
           onReorder: (i, j) => _onReorder(i, j, flattened),
+          onReorderStart: (i) => _onHold(flattened[i]),
+          onReorderEnd: (_) => _onRelease(),
+          proxyDecorator: _liftRow,
         ),
       GroupedTransactionsListViewType.sliverReorderable =>
         SliverReorderableList(
           itemBuilder: itemBuilder,
           itemCount: flattened.length,
           onReorder: (i, j) => _onReorder(i, j, flattened),
+          onReorderStart: (i) => _onHold(flattened[i]),
+          onReorderEnd: (_) => _onRelease(),
+          proxyDecorator: _liftRow,
         ),
     };
 
@@ -267,8 +294,55 @@ class _GroupedTransactionsListViewState
     setState(() {});
   }
 
+  void _onPointerDown(PointerDownEvent event) {
+    _touchedAt = event.position;
+  }
+
+  void _onPointerMove(PointerMoveEvent event) {
+    if ((event.position - _heldFrom).distance > kTouchSlop) _heldMoved = true;
+  }
+
+  void _onHold(Object item) {
+    if (item is! Transaction) return;
+
+    _held = item;
+    _heldFrom = _touchedAt;
+    _heldMoved = false;
+
+    if (LocalPreferences().enableHapticFeedback.get()) {
+      HapticFeedback.mediumImpact();
+    }
+  }
+
+  /// Dragging a held row moves it to another date, letting go of it without
+  /// dragging selects it.
+  void _onRelease() {
+    final Transaction? held = _held;
+    _held = null;
+
+    if (held == null || _heldMoved) return;
+
+    widget.selectionController?.toggle(held);
+  }
+
+  Widget _liftRow(Widget child, int index, Animation<double> animation) =>
+      AnimatedBuilder(
+        animation: animation,
+        builder: (context, child) => Material(
+          elevation: 6.0 * Curves.easeInOut.transform(animation.value),
+          child: child,
+        ),
+        child: child,
+      );
+
   void _onReorder(int oldIndex, int newIndex, List flattened) {
     if (widget.selectionController?.active == true) return;
+
+    // Past either end there's no neighbour to take a date from
+    newIndex = newIndex.clamp(
+      flattened.indexWhere((item) => item is Transaction),
+      flattened.length - 1,
+    );
     if (oldIndex == newIndex) return;
 
     final a = flattened[oldIndex];

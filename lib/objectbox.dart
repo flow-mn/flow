@@ -18,6 +18,7 @@ import "package:flow/entity/transaction_filter_preset.dart";
 import "package:flow/entity/transaction_tag.dart";
 import "package:flow/entity/user_preferences.dart";
 import "package:flow/objectbox/objectbox.g.dart";
+import "package:flow/services/unused_files.dart";
 import "package:flutter/widgets.dart";
 import "package:logging/logging.dart";
 import "package:material_symbols_icons_flow/symbols.dart";
@@ -315,27 +316,28 @@ class ObjectBox {
     box<Goal>().putMany([emergencyFund, house]);
   }
 
-  /// Deletes everything except for
-  ///
-  /// * Profile
-  /// * BackupEntry
+  /// Deletes everything except for [BackupEntry]
   Future<void> eraseMainData() async {
-    _log.severe("Erasing all data, except for Profile and BackupEntry");
+    _log.severe("Erasing all data, except for BackupEntry");
 
-    try {
-      await Future.wait([
-        box<Transaction>().removeAllAsync(),
-        box<Category>().removeAllAsync(),
-        box<Account>().removeAllAsync(),
-        box<Profile>().removeAllAsync(),
-        box<UserPreferences>().removeAllAsync(),
-        box<Budget>().removeAllAsync(),
-        box<Goal>().removeAllAsync(),
-        box<TransactionTag>().removeAllAsync(),
-        box<FileAttachment>().removeAllAsync(),
-        box<RecurringTransaction>().removeAllAsync(),
-        box<TransactionFilterPreset>().removeAllAsync(),
-      ]);
-    } finally {}
+    await UnusedFilesService().postponeCleanup();
+
+    // One transaction, since this many overlapping `removeAllAsync` calls can
+    // deadlock
+    await store.runInTransactionAsync(TxMode.write, _eraseMainData, null);
+  }
+
+  static void _eraseMainData(Store store, void _) {
+    store.box<Transaction>().removeAll();
+    store.box<Category>().removeAll();
+    store.box<Account>().removeAll();
+    store.box<Profile>().removeAll();
+    store.box<UserPreferences>().removeAll();
+    store.box<Budget>().removeAll();
+    store.box<Goal>().removeAll();
+    store.box<TransactionTag>().removeAll();
+    store.box<FileAttachment>().removeAll();
+    store.box<RecurringTransaction>().removeAll();
+    store.box<TransactionFilterPreset>().removeAll();
   }
 }

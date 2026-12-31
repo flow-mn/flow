@@ -25,7 +25,9 @@ class Profile implements EntityBase {
   DateTime createdDate;
 
   @Transient()
-  String get imagePath => "$uuid.png";
+  String get imagePath =>
+      // Imported backups may carry arbitrary UUIDs, and this ends up in a path
+      Uuid.isValidUUID(fromString: uuid) ? "$uuid.png" : "profile.png";
 
   Profile({this.id = 0, DateTime? createdDate, required this.name})
     : createdDate = createdDate ?? DateTime.now(),

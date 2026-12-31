@@ -3,6 +3,7 @@ import "dart:math" as math;
 import "package:fl_chart/fl_chart.dart";
 import "package:flow/data/money.dart";
 import "package:flow/theme/theme.dart";
+import "package:flow/utils/extensions/money.dart";
 import "package:flow/widgets/general/money_text.dart";
 import "package:flow/widgets/stats/net_worth/net_worth_sample.dart";
 import "package:flutter/material.dart";
@@ -85,7 +86,7 @@ class NetWorthChart extends StatelessWidget {
                 final NetWorthSample sample = samples[spot.x.toInt()];
                 return LineTooltipItem(
                   "${sample.anchor.toMoment().format(_tooltipFormat)}\n"
-                  "${Money(sample.amount, primaryCurrency).formattedCompact}",
+                  "${Money(sample.amount, primaryCurrency).formatPrivacyAware(compact: true)}",
                   TextStyle(
                     color: line,
                     fontWeight: FontWeight.bold,

@@ -113,10 +113,13 @@ class _WorthKnowingCardState extends State<WorthKnowingCard>
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      builder: (context) => InsightEvidenceSheet(
-        insight: insight,
-        report: report,
-        format: format,
+      builder: (context) => ListenableBuilder(
+        listenable: _formatting,
+        builder: (context, _) => InsightEvidenceSheet(
+          insight: insight,
+          report: report,
+          format: format,
+        ),
       ),
     );
   }

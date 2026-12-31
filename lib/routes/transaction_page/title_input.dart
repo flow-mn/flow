@@ -1,8 +1,11 @@
+import "package:flow/entity/category.dart";
 import "package:flow/entity/transaction.dart";
 import "package:flow/l10n/extensions.dart";
 import "package:flow/objectbox.dart";
 import "package:flow/objectbox/actions.dart";
+import "package:flow/providers/categories_provider.dart";
 import "package:flow/theme/theme.dart";
+import "package:flow/widgets/general/flow_icon.dart";
 import "package:flow/widgets/general/frame.dart";
 import "package:flutter/material.dart";
 
@@ -20,6 +23,12 @@ class TitleInput extends StatelessWidget {
 
   final String fallbackTitle;
 
+  final bool suggestTitles;
+
+  /// Called with the category last used with the picked title. Leave as `null`
+  /// when picking a title shouldn't change the category.
+  final ValueChanged<Category?>? onCategorySuggested;
+
   final Function(String) onSubmitted;
 
   const TitleInput({
@@ -33,19 +42,25 @@ class TitleInput extends StatelessWidget {
     this.transactionDate,
     required this.transactionType,
     required this.fallbackTitle,
+    this.suggestTitles = true,
+    this.onCategorySuggested,
     required this.onSubmitted,
   });
 
   @override
   Widget build(BuildContext context) {
+    final CategoriesProvider categories = CategoriesProvider.of(context);
+
     return Frame(
       child: Autocomplete<RelevanceScoredTitle>(
         focusNode: focusNode,
         textEditingController: controller,
-        optionsBuilder: (value) => getAutocompleteOptions(value.text),
+        optionsBuilder: (value) =>
+            suggestTitles ? getAutocompleteOptions(value.text) : const [],
         displayStringForOption: (option) => option.title,
         onSelected: (option) {
           controller.text = option.title;
+          onCategorySuggested?.call(categories.get(option.categoryId));
         },
         optionsViewBuilder: (context, onSelected, options) => Container(
           decoration: BoxDecoration(
@@ -69,16 +84,22 @@ class TitleInput extends StatelessWidget {
             ],
           ),
           padding: EdgeInsets.all(8.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: options
-                .map(
-                  (item) => ListTile(
-                    title: Text(item.title),
-                    onTap: () => onSelected(item),
-                  ),
-                )
-                .toList(),
+          child: Material(
+            type: .transparency,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: options
+                  .map(
+                    (item) => ListTile(
+                      leading: onCategorySuggested == null
+                          ? null
+                          : _buildCategoryIcon(categories.get(item.categoryId)),
+                      title: Text(item.title),
+                      onTap: () => onSelected(item),
+                    ),
+                  )
+                  .toList(),
+            ),
           ),
         ),
         fieldViewBuilder:
@@ -105,6 +126,13 @@ class TitleInput extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildCategoryIcon(Category? category) => category == null
+      ? const SizedBox(width: 24.0)
+      : Semantics(
+          label: category.name,
+          child: FlowIcon(category.icon, colorScheme: category.colorScheme),
+        );
 
   Future<List<RelevanceScoredTitle>> getAutocompleteOptions(String query) =>
       ObjectBox()

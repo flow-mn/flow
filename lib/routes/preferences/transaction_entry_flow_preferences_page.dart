@@ -22,6 +22,8 @@ class _TransactionEntryFlowPreferencesPageState
   late final List<TransactionEntryAction> _actions;
   bool _abandonUponActionCancelled = false;
   bool _skipSelectedFields = true;
+  bool _suggestTitles = true;
+  bool _fillCategoryFromTitle = true;
 
   @override
   void initState() {
@@ -33,6 +35,10 @@ class _TransactionEntryFlowPreferencesPageState
         .abandonUponActionCancelled;
     _skipSelectedFields =
         UserPreferencesService().transactionEntryFlow.skipSelectedFields;
+    _suggestTitles =
+        UserPreferencesService().transactionEntryFlow.suggestTitles;
+    _fillCategoryFromTitle =
+        UserPreferencesService().transactionEntryFlow.fillCategoryFromTitle;
   }
 
   @override
@@ -41,6 +47,8 @@ class _TransactionEntryFlowPreferencesPageState
       actions: _actions,
       abandonUponActionCancelled: _abandonUponActionCancelled,
       skipSelectedFields: _skipSelectedFields,
+      suggestTitles: _suggestTitles,
+      fillCategoryFromTitle: _fillCategoryFromTitle,
     );
     super.dispose();
   }
@@ -90,6 +98,32 @@ class _TransactionEntryFlowPreferencesPageState
                   _abandonUponActionCancelled = newValue;
                   setState(() {});
                 },
+              ),
+              const SizedBox(height: 16.0),
+              SwitchListTile(
+                title: Text(
+                  "preferences.transactionEntryFlow.suggestTitles".t(context),
+                ),
+                value: _suggestTitles,
+                onChanged: (bool newValue) {
+                  _suggestTitles = newValue;
+                  setState(() {});
+                },
+              ),
+              const SizedBox(height: 16.0),
+              SwitchListTile(
+                title: Text(
+                  "preferences.transactionEntryFlow.fillCategoryFromTitle".t(
+                    context,
+                  ),
+                ),
+                value: _suggestTitles && _fillCategoryFromTitle,
+                onChanged: _suggestTitles
+                    ? (bool newValue) {
+                        _fillCategoryFromTitle = newValue;
+                        setState(() {});
+                      }
+                    : null,
               ),
               const SizedBox(height: 16.0),
               const WavyDivider(),
@@ -171,9 +205,6 @@ class _TransactionEntryFlowPreferencesPageState
   }
 
   void onReorderItem(int oldIndex, int newIndex) {
-    if (oldIndex < newIndex) {
-      newIndex -= 1;
-    }
     final removed = _actions.removeAt(oldIndex);
     _actions.insert(newIndex, removed);
 

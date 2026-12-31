@@ -26,7 +26,9 @@ struct RecordTransactionIntent: AppIntent {
     var transactionDate: Date?
 
     static var openAppWhenRun = false
-    static var authenticationPolicy: IntentAuthenticationPolicy = .requiresAuthentication
+    // Wallet automations run while the iPhone is locked, anything stricter makes
+    // them wait for a tap (#803). This only adds, it never shows existing data.
+    static var authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let formatter = NumberFormatter()

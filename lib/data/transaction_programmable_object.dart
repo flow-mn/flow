@@ -118,8 +118,8 @@ class TransactionProgrammableObject {
 
     final double normalizedAmount = switch (type) {
       .income => parsedAmount.abs(),
-      .expense => -(parsedAmount.abs()),
-      _ => parsedAmount,
+      .expense || null => -(parsedAmount.abs()),
+      .transfer => parsedAmount,
     };
 
     return TransactionProgrammableObject(

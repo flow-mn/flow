@@ -1,5 +1,81 @@
 # Changelog
 
+## 0.27.0
+
+### Features
+
+* New Net worth home screen widget: your total balance, its change over the
+  last 30 days, and a trend line (Android and iOS), [#785](https://github.com/flow-mn/flow/pull/785) by [@PawiX25](https://github.com/PawiX25)
+* Android widget picker now shows a preview of every home screen widget,
+  [#783](https://github.com/flow-mn/flow/pull/783) by [@PawiX25](https://github.com/PawiX25)
+* Picking a suggested title now also fills in the category you last used with
+  it, unless you've already picked one or chosen "No category". You can turn it
+  off in Preferences > Transaction Entry, [#775](https://github.com/flow-mn/flow/issues/775)
+* Title suggestions can be turned off in Preferences > Transaction Entry,
+  [#793](https://github.com/flow-mn/flow/issues/793)
+* Long-press a transaction to start selecting multiple. In lists where holding
+  also moves a transaction to another date, let go without dragging to select,
+  [#800](https://github.com/flow-mn/flow/issues/800)
+* Transactions with file attachments now have a small icon in lists,
+  [#802](https://github.com/flow-mn/flow/issues/802)
+
+### Changes
+
+* Home screen widgets now have names and descriptions in the Android widget
+  picker, and default to their intended size on Android 12+, [#779](https://github.com/flow-mn/flow/pull/779) by [@PawiX25](https://github.com/PawiX25)
+* Android widget names and descriptions are now in Mongolian and Polish
+* Messages at the top of the screen can now be dismissed by swiping up, not just
+  sideways
+* "Delete unused files" now also deletes icon images that are no longer in use,
+  and runs by itself once a week, [#801](https://github.com/flow-mn/flow/issues/801)
+* Backups no longer include icon images that aren't in use
+* `flow-mn` links that add multiple transactions now treat the ones without a
+  `type` as expenses, like links that add a single one
+
+### Fixes
+
+* Fixed the Summary home screen widget cutting off long amounts, [#781](https://github.com/flow-mn/flow/pull/781)
+  by [@PawiX25](https://github.com/PawiX25)
+* Fixed the "Two Actions (Last)" home screen widget not updating after
+  reordering quick-add buttons, [#777](https://github.com/flow-mn/flow/pull/777) by [@PawiX25](https://github.com/PawiX25)
+* Privacy mode now also hides amounts in the budget alert and recommendations,
+  income and expense totals of accounts, categories and recurring transactions,
+  and when you tap or hold the net worth chart, spending calendar and spending
+  map
+* Privacy mode now works in Persian, where it didn't hide anything, including on
+  home screen widgets
+* Turning on privacy mode while an insight is open now hides its amounts too
+* Privacy mode no longer hides the amount you're typing in for a budget or a
+  credit limit, or the sample in Preferences > Money formatting
+* [iOS] "Record a Transaction" in Shortcuts works again while the iPhone is
+  locked, so Wallet automations no longer wait for a tap, [#803](https://github.com/flow-mn/flow/issues/803)
+* Expenses added with a `flow-mn` link that has `type=expense` or a negative
+  amount are no longer saved as income
+* Importing or restoring a backup no longer freezes at times while erasing the
+  current data
+* The photo you pick during setup is now used as your profile picture. If you
+  picked one before, it shows up now, unless you've set another one since
+* Picking a new image for an icon and leaving without saving no longer breaks
+  the current icon
+* Wrapped no longer says "this month" when another period, such as a year, is
+  selected
+* Deselecting every category or tag in the transaction filter now turns that
+  filter off, [#796](https://github.com/flow-mn/flow/issues/796)
+* CSV import keeps text that looks like a number as it is: a title like "007" no
+  longer turns into "7", and a time like 13.30 is no longer read as 13:03
+* Flow now opens in English, not Mongolian, when it isn't translated to your
+  device's language. You can still pick Mongolian in Preferences > Language
+* The language picker now marks the language in use
+* iOS now also lists Czech, Polish, Belarusian, Persian and Chinese among Flow's
+  languages
+* Flow now opens in the right Chinese, Simplified or Traditional, whatever
+  region your device is set to
+* Moving a transaction past either end of the list no longer leaves it stuck
+  there
+* Dragging an account or a transaction entry step down no longer leaves it one
+  place too high
+* Importing a file from `/tmp` on Linux no longer deletes it
+
 ## 0.26.0
 
 ### Features

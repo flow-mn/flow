@@ -254,6 +254,7 @@ class _AccountEditPageState extends State<AccountEditPage> {
                     title: Text("account.creditLimit".t(context)),
                     trailing: MoneyText(
                       Money(_creditLimit, _currency),
+                      overrideObscure: false,
                       style: context.textTheme.labelLarge,
                     ),
                     onTap: inputCreditLimit,

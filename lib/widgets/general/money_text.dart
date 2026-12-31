@@ -38,9 +38,9 @@ class MoneyText extends StatefulWidget {
   /// fontSize among multiple [AutoSizeText]s
   final AutoSizeGroup? autoSizeGroup;
 
-  /// Set this to [true] to make it always unobscured
+  /// Set this to [true] to make it always obscured
   ///
-  /// Set this to [false] to make it always obscured
+  /// Set this to [false] to make it always unobscured
   ///
   /// Set this to [null] to use the default behavior
   final bool? overrideObscure;

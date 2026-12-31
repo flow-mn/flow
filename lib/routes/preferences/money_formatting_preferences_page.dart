@@ -41,6 +41,7 @@ class _MoneyFormattingPreferencesPageState
                   Money(12345678.90, UserPreferencesService().primaryCurrency),
                   initiallyAbbreviated: !preferFullAmounts,
                   tapToToggleAbbreviation: false,
+                  overrideObscure: false,
                   style: context.textTheme.displaySmall,
                 ),
               ),

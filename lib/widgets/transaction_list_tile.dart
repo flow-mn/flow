@@ -61,6 +61,9 @@ class TransactionListTile extends StatelessWidget {
   /// the leading icon always toggles regardless of [selectionActive].
   final VoidCallback? onSelectionToggle;
 
+  /// Leave as `null` in lists where a long press starts a drag.
+  final VoidCallback? onLongPress;
+
   /// Renders an eye badge on the leading icon to mark the row as a read-only
   /// preview — e.g. projected recurring occurrences that aren't real entries.
   final bool preview;
@@ -80,6 +83,7 @@ class TransactionListTile extends StatelessWidget {
     this.selectionActive = false,
     this.selected = false,
     this.onSelectionToggle,
+    this.onLongPress,
     this.preview = false,
   });
 
@@ -160,6 +164,15 @@ class TransactionListTile extends StatelessWidget {
           text: transaction.isPending == true
               ? "transaction.pending".t(context)
               : "transaction.pending.preapproved".t(context),
+        ),
+      if (transaction.attachments.isNotEmpty)
+        WidgetSpan(
+          alignment: .middle,
+          child: Icon(
+            Symbols.attach_file_rounded,
+            size: 12.0,
+            semanticLabel: "transaction.attachments".t(context),
+          ),
         ),
     ];
 
@@ -248,6 +261,7 @@ class TransactionListTile extends StatelessWidget {
         onTap: selectionActive
             ? (onSelectionToggle ?? () {})
             : () => context.push("/transaction/${transaction.id}"),
+        onLongPress: onLongPress,
         child: Padding(
           padding: effectiveTheme.paddingOrDefault,
           child: Column(

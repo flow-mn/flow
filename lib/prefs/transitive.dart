@@ -47,6 +47,8 @@ class TransitiveLocalPreferences {
   late final DateTimeSettingsEntry lastAutoBackupRanAt;
   late final PrimitiveSettingsEntry<String> lastAutoBackupPath;
 
+  late final DateTimeSettingsEntry lastUnusedFilesCleanupRanAt;
+
   late final DateTimeSettingsEntry lastSuccessfulICloudSyncAt;
   late final BoolSettingsEntry iCloudSyncWorkingFine;
 
@@ -111,6 +113,11 @@ class TransitiveLocalPreferences {
 
     lastAutoBackupPath = PrimitiveSettingsEntry<String>(
       key: "transitive.lastAutoBackupPath",
+      preferences: _prefs,
+    );
+
+    lastUnusedFilesCleanupRanAt = DateTimeSettingsEntry(
+      key: "transitive.lastUnusedFilesCleanupRanAt",
       preferences: _prefs,
     );
 
