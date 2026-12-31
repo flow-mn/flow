@@ -1,9 +1,13 @@
 # Changelog
 
-## next
+## 0.27.0
 
 ### Features
 
+* New Net worth home screen widget: your total balance, its change over the
+  last 30 days, and a trend line (Android and iOS), [#785](https://github.com/flow-mn/flow/pull/785) by [@PawiX25](https://github.com/PawiX25)
+* Android widget picker now shows a preview of every home screen widget,
+  [#783](https://github.com/flow-mn/flow/pull/783) by [@PawiX25](https://github.com/PawiX25)
 * Picking a suggested title now also fills in the category you last used with
   it, unless you've already picked one or chosen "No category". You can turn it
   off in Preferences > Transaction Entry, [#775](https://github.com/flow-mn/flow/issues/775)
@@ -17,14 +21,23 @@
 
 ### Changes
 
+* Home screen widgets now have names and descriptions in the Android widget
+  picker, and default to their intended size on Android 12+, [#779](https://github.com/flow-mn/flow/pull/779) by [@PawiX25](https://github.com/PawiX25)
+* Android widget names and descriptions are now in Mongolian and Polish
 * Messages at the top of the screen can now be dismissed by swiping up, not just
   sideways
 * "Delete unused files" now also deletes icon images that are no longer in use,
   and runs by itself once a week, [#801](https://github.com/flow-mn/flow/issues/801)
 * Backups no longer include icon images that aren't in use
+* `flow-mn` links that add multiple transactions now treat the ones without a
+  `type` as expenses, like links that add a single one
 
 ### Fixes
 
+* Fixed the Summary home screen widget cutting off long amounts, [#781](https://github.com/flow-mn/flow/pull/781)
+  by [@PawiX25](https://github.com/PawiX25)
+* Fixed the "Two Actions (Last)" home screen widget not updating after
+  reordering quick-add buttons, [#777](https://github.com/flow-mn/flow/pull/777) by [@PawiX25](https://github.com/PawiX25)
 * Privacy mode now also hides amounts in the budget alert and recommendations,
   income and expense totals of accounts, categories and recurring transactions,
   and when you tap or hold the net worth chart, spending calendar and spending
@@ -62,28 +75,6 @@
 * Dragging an account or a transaction entry step down no longer leaves it one
   place too high
 * Importing a file from `/tmp` on Linux no longer deletes it
-
-## 0.27.0
-
-### Features
-
-* New Net worth home screen widget: your total balance, its change over the
-  last 30 days, and a trend line (Android and iOS), [#785](https://github.com/flow-mn/flow/pull/785) by [@PawiX25](https://github.com/PawiX25)
-* Android widget picker now shows a preview of every home screen widget,
-  [#783](https://github.com/flow-mn/flow/pull/783) by [@PawiX25](https://github.com/PawiX25)
-
-### Changes
-
-* Home screen widgets now have names and descriptions in the Android widget
-  picker, and default to their intended size on Android 12+, [#779](https://github.com/flow-mn/flow/pull/779) by [@PawiX25](https://github.com/PawiX25)
-* Android widget names and descriptions are now in Mongolian and Polish
-
-### Fixes
-
-* Fixed the Summary home screen widget cutting off long amounts, [#781](https://github.com/flow-mn/flow/pull/781)
-  by [@PawiX25](https://github.com/PawiX25)
-* Fixed the "Two Actions (Last)" home screen widget not updating after
-  reordering quick-add buttons, [#777](https://github.com/flow-mn/flow/pull/777) by [@PawiX25](https://github.com/PawiX25)
 
 ## 0.26.0
 
