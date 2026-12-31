@@ -21,6 +21,3 @@
   the filter used to show them, until #796 made that turn the filter off. A "No
   category" row in the category filter would bring it back. In
   `TransactionFilter`, an empty category list still means "no category".
-- Reminders for planned transactions show the amount in the notification
-  (`lib/services/notifications.dart`), even with "Mask numbers at startup" or
-  app lock on. Home screen widgets hide amounts in both cases.
