@@ -226,11 +226,7 @@ class _TransactionPageState extends State<TransactionPage> {
       _initialTransactionDate =
           widget.params?.transactionDate ?? DateTime.now();
       _transactionType = widget.params?.type ?? TransactionType.expense;
-      _amount = switch (_transactionType) {
-        .transfer => widget.params?.amount?.abs() ?? 0.0,
-        .expense => -(widget.params?.amount ?? 0.0),
-        .income => widget.params?.amount?.abs() ?? 0.0,
-      };
+      _amount = _signed(widget.params?.amount ?? 0.0);
       _selectedAccountTransferTo = widget.params?.toAccountUuid == null
           ? null
           : accounts.firstWhereOrNull(
