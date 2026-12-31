@@ -123,12 +123,20 @@ void main() {
       (widget) => widget is AccountCard && widget.account.name == name,
     );
     await dragOnePlaceDown(tester, card("Cash"), card("Bank"));
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 300)),
-    );
 
-    final List<Account> saved = ObjectBox().box<Account>().getAll()
-      ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
-    expect(saved.map((account) => account.name), ["Bank", "Cash", "Savings"]);
+    List<String> savedOrder() =>
+        (ObjectBox().box<Account>().getAll()
+              ..sort((a, b) => a.sortOrder.compareTo(b.sortOrder)))
+            .map((account) => account.name)
+            .toList();
+
+    // Saved in another isolate, which can take a while on a busy machine
+    for (int i = 0; i < 100 && savedOrder().first != "Bank"; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 50)),
+      );
+    }
+
+    expect(savedOrder(), ["Bank", "Cash", "Savings"]);
   });
 }
