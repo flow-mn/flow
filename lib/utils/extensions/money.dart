@@ -2,7 +2,9 @@ import "dart:math";
 
 import "package:flow/data/exchange_rates.dart";
 import "package:flow/data/money.dart";
+import "package:flow/prefs/local_preferences.dart";
 import "package:flow/services/currency_registry.dart";
+import "package:flow/utils/extensions/string.dart";
 
 extension MoneyConversion on Money {
   /// Converts this amount into [targetCurrency], returning `null` when the
@@ -31,5 +33,20 @@ extension MoneyConversion on Money {
     );
 
     return (amount * precision).round() / precision;
+  }
+}
+
+extension MoneyPrivacy on Money {
+  /// For places that need a plain string, e.g., tooltips. Prefer `MoneyText` or
+  /// `MoneyTextBuilder`, since they update when privacy mode is toggled.
+  String formatPrivacyAware({bool compact = false}) {
+    final String text = formatMoney(
+      compact: compact,
+      useCurrencySymbol: LocalPreferences().useCurrencySymbol.get(),
+    );
+
+    return TransitiveLocalPreferences().sessionPrivacyMode.get()
+        ? text.digitsObscured
+        : text;
   }
 }

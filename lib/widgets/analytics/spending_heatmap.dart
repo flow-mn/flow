@@ -1,6 +1,8 @@
 import "package:flow/data/money.dart";
 import "package:flow/l10n/extensions.dart";
+import "package:flow/prefs/transitive.dart";
 import "package:flow/theme/theme.dart";
+import "package:flow/utils/extensions/money.dart";
 import "package:flutter/material.dart";
 import "package:moment_dart/moment_dart.dart";
 
@@ -70,24 +72,29 @@ class SpendingHeatmap extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: _headerGap),
-                    Row(
-                      children: weeks
-                          .map(
-                            (monday) => Padding(
-                              padding: EdgeInsets.only(right: gap),
-                              child: _WeekColumn(
-                                monday: monday,
-                                dailyExpense: dailyExpense,
-                                thresholds: sorted,
-                                from: from,
-                                to: to,
-                                currency: currency,
-                                cellSize: cellSize,
-                                gap: gap,
+                    ValueListenableBuilder(
+                      valueListenable: TransitiveLocalPreferences()
+                          .sessionPrivacyMode
+                          .valueNotifier,
+                      builder: (context, _, _) => Row(
+                        children: weeks
+                            .map(
+                              (monday) => Padding(
+                                padding: EdgeInsets.only(right: gap),
+                                child: _WeekColumn(
+                                  monday: monday,
+                                  dailyExpense: dailyExpense,
+                                  thresholds: sorted,
+                                  from: from,
+                                  to: to,
+                                  currency: currency,
+                                  cellSize: cellSize,
+                                  gap: gap,
+                                ),
                               ),
-                            ),
-                          )
-                          .toList(),
+                            )
+                            .toList(),
+                      ),
                     ),
                   ],
                 ),
@@ -183,7 +190,7 @@ class _WeekColumn extends StatelessWidget {
         final int level = _levelFor(value, thresholds);
         final String label =
             "${day.toMoment().format("dddd, MMM D")}: "
-            "${Money(value, currency).formatted}";
+            "${Money(value, currency).formatPrivacyAware()}";
 
         return Padding(
           padding: EdgeInsets.only(bottom: gap),

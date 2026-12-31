@@ -51,7 +51,11 @@ class TransactionsInfo extends StatelessWidget {
                   ),
                 ),
               ] else ...[
-                Text(flow.formatted, style: context.textTheme.displaySmall),
+                MoneyText(
+                  flow,
+                  style: context.textTheme.displaySmall,
+                  autoSize: true,
+                ),
                 Text(
                   "transactions.count".t(context, count ?? 0),
                   style: context.textTheme.bodySmall,

@@ -23,6 +23,15 @@
 
 ### Fixes
 
+* Privacy mode now also hides amounts in the budget alert and recommendations,
+  income and expense totals of accounts, categories and recurring transactions,
+  and when you tap or hold the net worth chart, spending calendar and spending
+  map
+* Privacy mode now works in Persian, where it didn't hide anything, including on
+  home screen widgets
+* Turning on privacy mode while an insight is open now hides its amounts too
+* Privacy mode no longer hides the amount you're typing in for a budget or a
+  credit limit, or the sample in Preferences > Money formatting
 * [iOS] "Record a Transaction" in Shortcuts works again while the iPhone is
   locked, so Wallet automations no longer wait for a tap, [#803](https://github.com/flow-mn/flow/issues/803)
 * Importing or restoring a backup no longer freezes at times while erasing the

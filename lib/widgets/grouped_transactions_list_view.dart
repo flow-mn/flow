@@ -70,9 +70,9 @@ class GroupedTransactionsListView extends StatefulWidget {
 
   final TransactionGroupRange? groupBy;
 
-  /// Set this to [true] to make it always unobscured
+  /// Set this to [true] to make it always obscured
   ///
-  /// Set this to [false] to make it always obscured
+  /// Set this to [false] to make it always unobscured
   ///
   /// Set this to [null] to use the default behavior
   final bool? overrideObscure;

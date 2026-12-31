@@ -20,9 +20,9 @@ class MoneyTextBuilder extends StatefulWidget {
   /// e.g., '€' instead of 'EUR'
   final bool? overrideUseCurrencySymbol;
 
-  /// Set this to [true] to make it always unobscured
+  /// Set this to [true] to make it always obscured
   ///
-  /// Set this to [false] to make it always obscured
+  /// Set this to [false] to make it always unobscured
   ///
   /// Set this to [null] to use the default behavior
   final bool? overrideObscure;

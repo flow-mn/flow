@@ -177,6 +177,7 @@ class _BudgetPageState extends State<BudgetPage> {
                 Money(_amount, _currency),
                 style: context.textTheme.displayMedium,
                 autoSize: true,
+                overrideObscure: false,
                 textAlign: .center,
               ),
             ),

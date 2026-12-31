@@ -177,8 +177,8 @@ class _WrappedPageState extends State<WrappedPage>
         valueStyle: TextStyle(color: accent, fontWeight: FontWeight.bold),
       ),
       subtitle: "tabs.stats.analytics.wrapped.categorySubtitle".t(context, {
-        "current": _format(Money(current, primaryCurrency)),
-        "typical": _format(Money(avg, primaryCurrency)),
+        "current": Money(current, primaryCurrency).formatPrivacyAware(),
+        "typical": Money(avg, primaryCurrency).formatPrivacyAware(),
       }),
       child: MiniBars(values: topCategoryHistory, highlightColor: accent),
     );
@@ -230,7 +230,10 @@ class _WrappedPageState extends State<WrappedPage>
             "title":
                 biggestExpense!.title ??
                 "tabs.stats.analytics.untitled".t(context),
-            "amount": _format(Money(biggestExpenseConverted, primaryCurrency)),
+            "amount": Money(
+              biggestExpenseConverted,
+              primaryCurrency,
+            ).formatPrivacyAware(),
             "date": biggestExpense!.transactionDate.toMoment().format("MMM D"),
           });
 
@@ -239,7 +242,7 @@ class _WrappedPageState extends State<WrappedPage>
       label: "tabs.stats.analytics.wrapped.label.shape".t(context),
       title: EmphasizedText(
         template: "tabs.stats.analytics.wrapped.medianPurchase".t(context),
-        value: _format(median.abs()),
+        value: median.abs().formatPrivacyAware(),
       ),
       subtitle: biggestLine,
     );
@@ -247,17 +250,6 @@ class _WrappedPageState extends State<WrappedPage>
 
   void _onFormattingChanged() {
     if (mounted) setState(() {});
-  }
-
-  /// Formats [money] for use inside sentences, honoring privacy mode.
-  String _format(Money money) {
-    final String text = money.formatMoney(
-      useCurrencySymbol: LocalPreferences().useCurrencySymbol.get(),
-    );
-
-    return TransitiveLocalPreferences().sessionPrivacyMode.get()
-        ? text.digitsObscured
-        : text;
   }
 
   @override
